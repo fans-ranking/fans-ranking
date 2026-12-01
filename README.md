@@ -14,3 +14,6 @@ Here are some ideas to get you started:
 - 😄 Pronouns: ...
 - ⚡ Fun fact: ...
 -->
+## FAN RANKING
+
+[自分のサイトを見る](https://fans-ranking.github.io/fans-ranking/)
