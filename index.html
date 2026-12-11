@@ -4,112 +4,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="人気クリエイターや注目作品を探せるFans RANKING。">
-<title>Fans RANKING｜人気作品ランキング</title>
+<title>Fans | クリエイター紹介</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fff8fb;color:#29232a;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
-header{background:white;padding:17px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f3e5ed}
-.logo{font-size:23px;font-weight:900;color:#ed4b91}
-.logo span{color:#333}
-nav{display:flex;gap:17px;overflow:auto;padding:13px 15px;background:white;white-space:nowrap;font-size:13px}
-nav a{color:#555;text-decoration:none}
-.hero{margin:16px;padding:25px 20px;border-radius:17px;background:linear-gradient(120deg,#f65b9c,#a64ed1);color:white}
-.hero small{letter-spacing:2px}
-.hero h1{font-size:27px;line-height:1.4;margin:12px 0}
-.hero p{font-size:13px;line-height:1.8}
-.wrap{padding:0 16px 30px}
-.section-title{font-size:20px;font-weight:800;margin:27px 0 14px}
-.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:15px}
-.tab{border:1px solid #f0c9dc;background:white;padding:9px 15px;border-radius:30px;color:#b83c79;white-space:nowrap}
-.tab.active{background:#ed4b91;color:white}
-.card{background:white;border-radius:14px;margin-bottom:12px;padding:14px;display:flex;gap:13px;align-items:center;box-shadow:0 3px 12px #e8d9e133}
-.rank{font-size:24px;font-weight:900;color:#ed4b91;width:28px}
-.thumb{width:82px;height:82px;border-radius:12px;background:linear-gradient(140deg,#fbd2e5,#e8d9f8);display:flex;align-items:center;justify-content:center;font-size:27px;flex-shrink:0}
-.info{flex:1;min-width:0}
-.info h3{font-size:14px;margin:0 0 7px}
-.info p{font-size:11px;color:#888;margin:0 0 9px}
-.tag{font-size:10px;color:#c34d85;background:#fff0f6;padding:4px 7px;border-radius:5px}
-.link{display:inline-block;margin-top:9px;background:#ed4b91;color:white;text-decoration:none;font-size:12px;font-weight:bold;padding:8px 13px;border-radius:20px}
-.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.category{background:white;padding:17px 10px;border-radius:12px;text-align:center;font-weight:bold;font-size:13px;border:1px solid #f4e5ed}
-.banner{background:#302331;color:white;border-radius:15px;padding:20px;margin-top:25px}
-.banner h2{font-size:19px;margin:0 0 8px}
-.banner p{font-size:12px;line-height:1.7}
-footer{text-align:center;padding:25px 12px;color:#999;font-size:11px}
-.notice{font-size:11px;color:#888;line-height:1.7;margin-top:15px}
+body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 18px;border-bottom:1px solid #292929;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:bold;letter-spacing:2px}
+.logo span{color:#e64b65}
+header a{color:#aaa;text-decoration:none;font-size:13px}
+main{max-width:1000px;margin:auto;padding:25px 18px}
+.hero{padding:35px 20px;background:linear-gradient(135deg,#292027,#151515);border-radius:12px;margin-bottom:35px}
+.hero h1{font-size:29px;margin:0 0 12px}
+.hero p{color:#aaa;font-size:14px;line-height:1.8}
+.section-title{font-size:21px;margin:30px 0 20px}
+.creators{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.creator{background:#1c1c1c;border-radius:10px;overflow:hidden;text-decoration:none;color:white;border:1px solid #303030}
+.photo{height:150px;background:linear-gradient(135deg,#49303a,#252525);display:flex;align-items:center;justify-content:center;color:#aaa;font-size:13px}
+.info{padding:13px}
+.info h3{margin:0 0 8px;font-size:16px}
+.info p{font-size:12px;color:#aaa;margin:0;line-height:1.6}
+.tag{display:inline-block;color:#f18b9c;font-size:11px;margin-top:10px}
+.profile{background:#1d1d1d;padding:22px;border-radius:12px;margin-bottom:25px}
+.profile h1{margin:0 0 12px;font-size:25px}
+.profile p{color:#bbb;line-height:1.8;font-size:14px}
+.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.video{background:#1d1d1d;border-radius:10px;overflow:hidden}
+.video video{width:100%;background:#000;aspect-ratio:16/9;display:block}
+.video-info{padding:12px}
+.video-info h3{font-size:14px;margin:0 0 8px}
+.video-info p{font-size:12px;color:#aaa}
+.link{display:block;text-align:center;background:#e64b65;color:white;text-decoration:none;padding:11px;border-radius:6px;font-size:13px;margin-top:12px}
+.back{display:inline-block;color:#aaa;text-decoration:none;margin-bottom:20px}
+footer{text-align:center;color:#666;padding:35px 15px;font-size:12px}
+.hidden{display:none}
+@media(min-width:650px){.creators{grid-template-columns:repeat(3,1fr)}.video-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">♛ FANS <span>RANKING</span></div>
-<div>🔍　☰</div>
+<div class="logo">F<span>ans</span></div>
+<a href="index.html">HOME</a>
 </header>
-<nav>
-<a href="#">ホーム</a>
-<a href="#ranking">人気ランキング</a>
-<a href="#new">新着情報</a>
-<a href="#genre">ジャンル</a>
-</nav>
-<section class="hero">
-<small>Fans RANKING</small>
-<h1>あなたのお気に入りが<br>きっと見つかる。</h1>
-<p>人気クリエイター・注目作品をランキング形式で紹介！</p>
+
+<main>
+<section id="home">
+<div class="hero">
+<h1>お気に入りのクリエイターを見つけよう。</h1>
+<p>個性あふれるクリエイターと作品を紹介するメディア。<br>あなたのお気に入りを見つけてください。</p>
+</div>
+
+<h2 class="section-title">クリエイター一覧</h2>
+<div class="creators" id="creatorList"></div>
 </section>
-<main class="wrap">
-<h2 class="section-title" id="ranking">♛ 人気ランキング</h2>
-<div class="tabs">
-<button class="tab active">総合</button>
-<button class="tab">急上昇</button>
-<button class="tab">新着</button>
+
+<section id="detail" class="hidden">
+<a class="back" href="index.html">← クリエイター一覧へ戻る</a>
+<div class="profile">
+<h1 id="creatorName"></h1>
+<p id="creatorBio"></p>
 </div>
-<div class="card">
-<div class="rank">1</div>
-<div class="thumb">👑</div>
-<div class="info">
-<h3>世直し不倫突撃ch</h3>
-<p>注目クリエイター紹介</p>
-<span class="tag">人気ランキング</span><br>
-<a class="link" href="creator1.html">詳細を見る →</a>
-</div>
-</div>
-<div class="card">
-<div class="rank">2</div>
-<div class="thumb">💗</div>
-<div class="info">
-<h3>注目クリエイター No.2</h3>
-<p>おすすめクリエイター紹介</p>
-<span class="tag">おすすめ</span><br>
-<a class="link" href="#">詳細を見る →</a>
-</div>
-</div>
-<div class="card">
-<div class="rank">3</div>
-<div class="thumb">✨</div>
-<div class="info">
-<h3>注目クリエイター No.3</h3>
-<p>話題のクリエイター紹介</p>
-<span class="tag">注目</span><br>
-<a class="link" href="#">詳細を見る →</a>
-</div>
-</div>
-<h2 class="section-title" id="genre">ジャンルから探す</h2>
-<div class="categories">
-<div class="category">🔥 人気作品</div>
-<div class="category">✨ 新着作品</div>
-<div class="category">💗 おすすめ</div>
-<div class="category">👑 人気クリエイター</div>
-</div>
-<section class="banner" id="new">
-<h2>お気に入りを見つけよう。</h2>
-<p>気になるクリエイターや作品をチェックしてみよう！</p>
-<a class="link" href="https://myfans.jp/">MyFansを見る →</a>
+<h2 class="section-title">作品一覧</h2>
+<div class="video-grid" id="videoList"></div>
 </section>
-<p class="notice">※ランキングは現在サンプル表示です。実際の順位・作品情報は確認できた情報に基づいて更新します。広告・アフィリエイトリンクを掲載する場合は、広告であることを明示します。</p>
 </main>
-<footer>
-Fans RANKING<br>
-© 2026 Fans RANKING
-</footer>
+
+<footer>© Fans - Creator Introduction Media</footer>
+
+<script>
+const creators = [
+{
+id:"sample1",
+name:"サンプルクリエイター A",
+bio:"こちらは紹介文のサンプルです。クリエイターの魅力や活動内容を紹介します。",
+videos:[
+{title:"作品タイトル 1",description:"作品の紹介文",file:"",url:""},
+{title:"作品タイトル 2",description:"作品の紹介文",file:"",url:""},
+{title:"作品タイトル 3",description:"作品の紹介文",file:"",url:""}
+]
+},
+{
+id:"sample2",
+name:"サンプルクリエイター B",
+bio:"こちらにクリエイターのプロフィールや特徴を掲載します。",
+videos:[
+{title:"作品タイトル 1",description:"作品の紹介文",file:"",url:""},
+{title:"作品タイトル 2",description:"作品の紹介文",file:"",url:""}
+]
+}
+];
+
+const params = new URLSearchParams(location.search);
+const selected = params.get("creator");
+
+if(selected){
+const creator = creators.find(c=>c.id===selected);
+if(creator){
+document.getElementById("home").classList.add("hidden");
+document.getElementById("detail").classList.remove("hidden");
+document.getElementById("creatorName").textContent=creator.name;
+document.getElementById("creatorBio").textContent=creator.bio;
+
+document.getElementById("videoList").innerHTML=creator.videos.map(v=>`
+<div class="video">
+<video controls playsinline preload="metadata" src="${v.file}" ></video>
+<div class="video-info">
+<h3>${v.title}</h3>
+<p>${v.description}</p>
+<a class="link" href="${v.url}" target="_blank" rel="noopener">作品ページを見る</a>
+</div>
+</div>`).join("");
+}
+}else{
+document.getElementById("creatorList").innerHTML=creators.map(c=>`
+<a class="creator" href="?creator=${c.id}">
+<div class="photo">CREATOR</div>
+<div class="info">
+<h3>${c.name}</h3>
+<p>${c.bio}</p>
+<span class="tag">プロフィール・作品を見る →</span>
+</div>
+</a>`).join("");
+}
+</script>
 </body>
 </html>
