@@ -7,123 +7,115 @@
 <title>Fans | クリエイター紹介</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px 18px;border-bottom:1px solid #292929;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:27px;font-weight:bold;letter-spacing:2px}
-.logo span{color:#e64b65}
-header a{color:#aaa;text-decoration:none;font-size:13px}
-main{max-width:1000px;margin:auto;padding:25px 18px}
-.hero{padding:35px 20px;background:linear-gradient(135deg,#292027,#151515);border-radius:12px;margin-bottom:35px}
-.hero h1{font-size:29px;margin:0 0 12px}
-.hero p{color:#aaa;font-size:14px;line-height:1.8}
-.section-title{font-size:21px;margin:30px 0 20px}
-.creators{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.creator{background:#1c1c1c;border-radius:10px;overflow:hidden;text-decoration:none;color:white;border:1px solid #303030}
-.photo{height:150px;background:linear-gradient(135deg,#49303a,#252525);display:flex;align-items:center;justify-content:center;color:#aaa;font-size:13px}
-.info{padding:13px}
-.info h3{margin:0 0 8px;font-size:16px}
-.info p{font-size:12px;color:#aaa;margin:0;line-height:1.6}
-.tag{display:inline-block;color:#f18b9c;font-size:11px;margin-top:10px}
-.profile{background:#1d1d1d;padding:22px;border-radius:12px;margin-bottom:25px}
-.profile h1{margin:0 0 12px;font-size:25px}
-.profile p{color:#bbb;line-height:1.8;font-size:14px}
-.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.video{background:#1d1d1d;border-radius:10px;overflow:hidden}
-.video video{width:100%;background:#000;aspect-ratio:16/9;display:block}
-.video-info{padding:12px}
-.video-info h3{font-size:14px;margin:0 0 8px}
-.video-info p{font-size:12px;color:#aaa}
-.link{display:block;text-align:center;background:#e64b65;color:white;text-decoration:none;padding:11px;border-radius:6px;font-size:13px;margin-top:12px}
-.back{display:inline-block;color:#aaa;text-decoration:none;margin-bottom:20px}
-footer{text-align:center;color:#666;padding:35px 15px;font-size:12px}
-.hidden{display:none}
-@media(min-width:650px){.creators{grid-template-columns:repeat(3,1fr)}.video-grid{grid-template-columns:repeat(3,1fr)}}
+body{margin:0;background:#111;color:#fff;font-family:sans-serif}
+header{padding:22px 18px;background:#191919;border-bottom:1px solid #333}
+.logo{font-size:28px;font-weight:bold;color:#fff}
+header p{color:#aaa;font-size:12px}
+main{max-width:900px;margin:auto;padding:20px}
+h2{font-size:20px;margin:25px 0 15px}
+.creators{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card,.work{background:#202020;border-radius:12px;padding:14px}
+.photo{height:150px;background:#333;border-radius:8px;display:grid;place-items:center;color:#aaa}
+button,.link{display:block;width:100%;padding:12px;background:#d52c67;color:white;border:0;border-radius:7px;text-align:center;text-decoration:none;margin-top:12px;font-weight:bold}
+.work{margin:12px 0}
+.work p{color:#bbb;font-size:14px}
+.notice{font-size:12px;color:#aaa;margin-top:25px}
+footer{text-align:center;padding:30px;color:#888;font-size:12px}
+@media(max-width:500px){.creators{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">F<span>ans</span></div>
-<a href="index.html">HOME</a>
+<div class="logo">Fans</div>
+<p>お気に入りのクリエイターと作品を見つけよう</p>
 </header>
 
 <main>
 <section id="home">
-<div class="hero">
-<h1>お気に入りのクリエイターを見つけよう。</h1>
-<p>個性あふれるクリエイターと作品を紹介するメディア。<br>あなたのお気に入りを見つけてください。</p>
+<h2>クリエイター一覧</h2>
+<div class="creators">
+<div class="card">
+<div class="photo">プロフィール画像</div>
+<h3>クリエイター A</h3>
+<p>プロフィール・作品紹介</p>
+<button onclick="showCreator('a')">プロフィールを見る</button>
 </div>
-
-<h2 class="section-title">クリエイター一覧</h2>
-<div class="creators" id="creatorList"></div>
+<div class="card">
+<div class="photo">プロフィール画像</div>
+<h3>クリエイター B</h3>
+<p>プロフィール・作品紹介</p>
+<button onclick="showCreator('b')">プロフィールを見る</button>
+</div>
+</div>
 </section>
 
-<section id="detail" class="hidden">
-<a class="back" href="index.html">← クリエイター一覧へ戻る</a>
-<div class="profile">
-<h1 id="creatorName"></h1>
+<section id="detail" hidden>
+<button onclick="showHome()" style="background:#444">← 一覧に戻る</button>
+<div class="photo" id="profilePhoto">プロフィール画像</div>
+<h2 id="creatorName"></h2>
 <p id="creatorBio"></p>
-</div>
-<h2 class="section-title">作品一覧</h2>
-<div class="video-grid" id="videoList"></div>
+<h2>作品一覧</h2>
+<div id="works"></div>
 </section>
+
+<p class="notice">※掲載素材は出演者全員の成人確認および掲載許可が取れたものに限ります。</p>
+<p class="notice">※本ページにはアフィリエイト広告を含みます（PR）。</p>
 </main>
 
-<footer>© Fans - Creator Introduction Media</footer>
+<footer>© Fans</footer>
 
 <script>
-const creators = [
-{
-id:"sample1",
-name:"サンプルクリエイター A",
-bio:"こちらは紹介文のサンプルです。クリエイターの魅力や活動内容を紹介します。",
-videos:[
-{title:"作品タイトル 1",description:"作品の紹介文",file:"",url:""},
-{title:"作品タイトル 2",description:"作品の紹介文",file:"",url:""},
-{title:"作品タイトル 3",description:"作品の紹介文",file:"",url:""}
+const affiliateLink = "https://mfco.link/r/ygWySVtvCm1Dzucg89CsjpuY";
+
+const creators = {
+a:{
+name:"クリエイター A",
+bio:"プロフィール紹介文をここに掲載します。",
+works:[
+{title:"作品タイトル 1",description:"作品の紹介文です。"},
+{title:"作品タイトル 2",description:"作品の紹介文です。"},
+{title:"作品タイトル 3",description:"作品の紹介文です。"}
 ]
 },
-{
-id:"sample2",
-name:"サンプルクリエイター B",
-bio:"こちらにクリエイターのプロフィールや特徴を掲載します。",
-videos:[
-{title:"作品タイトル 1",description:"作品の紹介文",file:"",url:""},
-{title:"作品タイトル 2",description:"作品の紹介文",file:"",url:""}
+b:{
+name:"クリエイター B",
+bio:"プロフィール紹介文をここに掲載します。",
+works:[
+{title:"作品タイトル 1",description:"作品の紹介文です。"},
+{title:"作品タイトル 2",description:"作品の紹介文です。"}
 ]
 }
-];
+};
 
-const params = new URLSearchParams(location.search);
-const selected = params.get("creator");
-
-if(selected){
-const creator = creators.find(c=>c.id===selected);
-if(creator){
-document.getElementById("home").classList.add("hidden");
-document.getElementById("detail").classList.remove("hidden");
-document.getElementById("creatorName").textContent=creator.name;
-document.getElementById("creatorBio").textContent=creator.bio;
-
-document.getElementById("videoList").innerHTML=creator.videos.map(v=>`
-<div class="video">
-<video controls playsinline preload="metadata" src="${v.file}" ></video>
-<div class="video-info">
-<h3>${v.title}</h3>
-<p>${v.description}</p>
-<a class="link" href="${v.url}" target="_blank" rel="noopener">作品ページを見る</a>
-</div>
-</div>`).join("");
+function showCreator(id){
+const c=creators[id];
+document.getElementById("home").hidden=true;
+document.getElementById("detail").hidden=false;
+document.getElementById("creatorName").textContent=c.name;
+document.getElementById("creatorBio").textContent=c.bio;
+document.getElementById("works").innerHTML="";
+c.works.forEach(w=>{
+const div=document.createElement("div");
+div.className="work";
+const title=document.createElement("h3");
+title.textContent=w.title;
+const desc=document.createElement("p");
+desc.textContent=w.description;
+const link=document.createElement("a");
+link.className="link";
+link.href=affiliateLink;
+link.target="_blank";
+link.rel="noopener noreferrer sponsored";
+link.textContent="MyFansで作品を見る（PR）";
+div.append(title,desc,link);
+document.getElementById("works").appendChild(div);
+});
+window.scrollTo(0,0);
 }
-}else{
-document.getElementById("creatorList").innerHTML=creators.map(c=>`
-<a class="creator" href="?creator=${c.id}">
-<div class="photo">CREATOR</div>
-<div class="info">
-<h3>${c.name}</h3>
-<p>${c.bio}</p>
-<span class="tag">プロフィール・作品を見る →</span>
-</div>
-</a>`).join("");
+function showHome(){
+document.getElementById("detail").hidden=true;
+document.getElementById("home").hidden=false;
+window.scrollTo(0,0);
 }
 </script>
 </body>
