@@ -112,6 +112,21 @@ button, .link {
   margin: 12px 0;
 }
 
+.video-box {
+  margin: 22px 0;
+  padding: 14px;
+  background: #202020;
+  border-radius: 12px;
+}
+
+.video-box video {
+  display: block;
+  width: 100%;
+  max-height: 500px;
+  background: #000;
+  border-radius: 8px;
+}
+
 .notice {
   font-size: 12px;
   color: #aaa;
@@ -161,7 +176,6 @@ footer {
           src="https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/IMG_0736.webp"
           alt="クリエイターのプロフィール写真">
       </div>
-
       <h3 class="creator-name">【獣会】素人『アオハル』ガチ堕ちch</h3>
       <p>プロフィール・作品紹介</p>
       <button onclick="showCreator('a')">プロフィールを見る</button>
@@ -171,7 +185,6 @@ footer {
       <div class="photo">
         <span>プロフィール画像</span>
       </div>
-
       <h3 class="creator-name">クリエイター B</h3>
       <p>プロフィール・作品紹介</p>
       <button onclick="showCreator('b')">プロフィールを見る</button>
@@ -189,6 +202,17 @@ footer {
 
   <h2 id="creatorName"></h2>
   <p id="creatorBio"></p>
+
+  <div class="video-box" id="sampleVideoBox" hidden>
+    <h2>サンプル動画</h2>
+    <video id="sampleVideo" controls playsinline preload="metadata">
+      <source
+        src="https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/sample.mp4%20.mov"
+        type="video/mp4">
+      お使いのブラウザでは動画を再生できません。
+    </video>
+    <p>動画が再生できない場合は、ブラウザを変えてお試しください。</p>
+  </div>
 
   <h2>作品一覧</h2>
   <div id="works"></div>
@@ -268,6 +292,15 @@ function showCreator(id) {
     photo.textContent = "プロフィール画像";
   }
 
+  const videoBox = document.getElementById("sampleVideoBox");
+  const video = document.getElementById("sampleVideo");
+
+  videoBox.hidden = id !== "a";
+
+  if (id !== "a") {
+    video.pause();
+  }
+
   const works = document.getElementById("works");
   works.replaceChildren();
 
@@ -296,8 +329,12 @@ function showCreator(id) {
 }
 
 function showHome() {
+  const video = document.getElementById("sampleVideo");
+  video.pause();
+
   document.getElementById("detail").hidden = true;
   document.getElementById("home").hidden = false;
+
   window.scrollTo(0, 0);
 }
 </script>
