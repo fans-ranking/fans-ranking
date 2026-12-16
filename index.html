@@ -5,344 +5,179 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fans | クリエイター紹介</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #111;
-  color: #fff;
-  font-family: sans-serif;
-  line-height: 1.7;
-}
-
-header {
-  padding: 22px 18px;
-  background: #191919;
-  border-bottom: 1px solid #333;
-}
-
-.logo {
-  font-size: 28px;
-  font-weight: bold;
-}
-
-header p {
-  margin: 5px 0 0;
-  color: #aaa;
-  font-size: 12px;
-}
-
-main {
-  max-width: 900px;
-  margin: auto;
-  padding: 20px;
-}
-
-h2 {
-  font-size: 22px;
-  margin: 25px 0 15px;
-}
-
-.creators {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-}
-
-.card, .work {
-  background: #202020;
-  border-radius: 16px;
-  padding: 18px;
-  min-width: 0;
-}
-
-.photo {
-  width: 100%;
-  height: 220px;
-  background: #333;
-  border-radius: 10px;
-  overflow: hidden;
-  margin-bottom: 14px;
-}
-
-.photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.creator-name {
-  display: block;
-  margin: 0 0 8px;
-  font-size: 17px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.card p, .work p {
-  color: #bbb;
-  font-size: 14px;
-}
-
-button, .link {
-  display: block;
-  width: 100%;
-  padding: 14px;
-  background: #d52c67;
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  text-align: center;
-  text-decoration: none;
-  margin-top: 14px;
-  font-weight: bold;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.back-button {
-  background: #444;
-}
-
-.work {
-  margin: 14px 0;
-}
-
-.work h3 {
-  font-size: 21px;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-
-.sample-title {
-  font-size: 16px;
-  font-weight: bold;
-  margin: 18px 0 10px;
-}
-
-.sample-video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  background: #000;
-  border-radius: 10px;
-  object-fit: contain;
-}
-
-.notice {
-  font-size: 12px;
-  color: #aaa;
-  margin-top: 25px;
-}
-
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #888;
-  font-size: 12px;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-@media (max-width: 500px) {
-  .creators {
-    grid-template-columns: 1fr;
-  }
-
-  .photo {
-    height: 220px;
-  }
-
-  main {
-    padding: 16px;
-  }
+*{box-sizing:border-box}
+body{margin:0;background:#111;color:#fff;font-family:sans-serif;line-height:1.7}
+header{padding:22px 18px;background:#191919;border-bottom:1px solid #333}
+.logo{font-size:28px;font-weight:bold}
+header p{margin:5px 0 0;color:#aaa;font-size:12px}
+main{max-width:900px;margin:auto;padding:20px}
+h2{font-size:22px;margin:25px 0 15px}
+.creators{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card,.work{background:#202020;border-radius:16px;padding:18px;min-width:0}
+.photo{width:100%;height:220px;background:#333;border-radius:10px;overflow:hidden;margin-bottom:14px}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.creator-name{display:block;margin:0 0 8px;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+.card p,.work p{color:#bbb;font-size:14px}
+button,.link{display:block;width:100%;padding:14px;background:#d52c67;color:white;border:0;border-radius:8px;text-align:center;text-decoration:none;margin-top:14px;font-weight:bold;font-size:16px;cursor:pointer}
+.back-button{background:#444}
+.work{margin:14px 0}
+.work h3{font-size:20px;line-height:1.6;overflow-wrap:anywhere;margin-top:0}
+.sample-title{font-size:16px;font-weight:bold;margin:18px 0 10px}
+.sample-video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:10px;object-fit:contain}
+.work-description{color:#ddd!important;font-size:14px;line-height:1.9;margin-top:16px}
+.link{background:#d52c67;margin-top:18px}
+.notice{font-size:12px;color:#aaa;margin-top:25px}
+footer{text-align:center;padding:30px;color:#888;font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:500px){
+.creators{grid-template-columns:1fr}
+.photo{height:220px}
+main{padding:16px}
 }
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="logo">Fans</div>
-  <p>お気に入りのクリエイターと作品を見つけよう</p>
+<div class="logo">Fans</div>
+<p>お気に入りのクリエイターと作品を見つけよう</p>
 </header>
-
 <main>
-
 <section id="home">
-  <h2>クリエイター一覧</h2>
-
-  <div class="creators">
-
-    <div class="card">
-      <div class="photo">
-        <img
-          src="https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/IMG_0736.webp"
-          alt="クリエイターのプロフィール写真">
-      </div>
-      <h3 class="creator-name">【獣会】素人『アオハル』ガチ堕ちch</h3>
-      <p>プロフィール・作品紹介</p>
-      <button onclick="showCreator('a')">プロフィールを見る</button>
-    </div>
-
-    <div class="card">
-      <div class="photo">
-        <span>プロフィール画像</span>
-      </div>
-      <h3 class="creator-name">クリエイター B</h3>
-      <p>プロフィール・作品紹介</p>
-      <button onclick="showCreator('b')">プロフィールを見る</button>
-    </div>
-
-  </div>
+<h2>クリエイター一覧</h2>
+<div class="creators">
+<div class="card">
+<div class="photo">
+<img src="https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/IMG_0736.webp" alt="クリエイターのプロフィール写真">
+</div>
+<h3 class="creator-name">【獣会】素人『アオハル』ガチ堕ちch</h3>
+<p>プロフィール・作品紹介</p>
+<button onclick="showCreator('a')">プロフィールを見る</button>
+</div>
+<div class="card">
+<div class="photo"><span>プロフィール画像</span></div>
+<h3 class="creator-name">クリエイター B</h3>
+<p>プロフィール・作品紹介</p>
+<button onclick="showCreator('b')">プロフィールを見る</button>
+</div>
+</div>
 </section>
 
 <section id="detail" hidden>
-  <button class="back-button" onclick="showHome()">← 一覧に戻る</button>
-
-  <div class="photo" id="profilePhoto">
-    <span>プロフィール画像</span>
-  </div>
-
-  <h2 id="creatorName"></h2>
-  <p id="creatorBio"></p>
-
-  <h2>作品一覧</h2>
-  <div id="works"></div>
+<button class="back-button" onclick="showHome()">← 一覧に戻る</button>
+<div class="photo" id="profilePhoto"><span>プロフィール画像</span></div>
+<h2 id="creatorName"></h2>
+<p id="creatorBio"></p>
+<h2>作品一覧</h2>
+<div id="works"></div>
 </section>
 
-<p class="notice">
-※掲載素材は出演者全員の成人確認および掲載許可が取れたものに限ります。
-</p>
-
-<p class="notice">
-※本ページにはアフィリエイト広告を含みます（PR）。
-</p>
-
+<p class="notice">※掲載素材は出演者全員の成人確認および掲載許可が取れたものに限ります。</p>
+<p class="notice">※本ページにはアフィリエイト広告を含みます（PR）。</p>
 </main>
-
 <footer>© Fans</footer>
 
 <script>
-const affiliateLink = "https://mfco.link/r/ygWySVtvCm1Dzucg89CsjpuY";
+const affiliateLink="https://mfco.link/r/ygWySVtvCm1Dzucg89CsjpuY";
 
-const creators = {
-  a: {
-    name: "【獣会】素人『アオハル』ガチ堕ちch",
-    bio: "出演者や作品の魅力を紹介するチャンネル。最新の作品情報を掲載しています。",
-    photo: "https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/IMG_0736.webp",
-    works: [
-      {
-        title: "でるぅっ♡デるぅっ♡♡イぐぅ、イグゥ、イぐぅ♡♡",
-        description: "色白で上品な雰囲気の出演者が登場する、2時間2分の長編成人向け作品。",
-        video: "https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/sample.mp4%20.mov"
-      },
-      {
-        title: "作品タイトル 2",
-        description: "作品の紹介文です。"
-      },
-      {
-        title: "作品タイトル 3",
-        description: "作品の紹介文です。"
-      }
-    ]
-  },
-
-  b: {
-    name: "クリエイター B",
-    bio: "プロフィール紹介文をここに掲載します。",
-    photo: "",
-    works: [
-      {
-        title: "作品タイトル 1",
-        description: "作品の紹介文です。"
-      },
-      {
-        title: "作品タイトル 2",
-        description: "作品の紹介文です。"
-      }
-    ]
-  }
+const creators={
+a:{
+name:"【獣会】素人『アオハル』ガチ堕ちch",
+bio:"出演者や作品の魅力を紹介するチャンネル。最新の作品情報を掲載しています。",
+photo:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/IMG_0736.webp",
+works:[
+{
+title:"でるぅっ♡デるぅっ♡♡イぐぅ、イグゥ、イぐぅ♡♡",
+description:"大人気のゆうちゃんが3度目の登場！今回は地元デートで見せる普段の可愛らしい素顔から、ホテルでの大胆な姿まで収録。過去作を超える驚きの変化と、敏感なリアクションは必見。可愛いだけじゃない、ゆうちゃんの新たな魅力が詰まった長編作品！",
+video:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/sample.mp4%20.mov"
+},
+{
+title:"作品タイトル 2",
+description:"作品の紹介文です。"
+},
+{
+title:"作品タイトル 3",
+description:"作品の紹介文です。"
+}
+]
+},
+b:{
+name:"クリエイター B",
+bio:"プロフィール紹介文をここに掲載します。",
+photo:"",
+works:[
+{title:"作品タイトル 1",description:"作品の紹介文です。"},
+{title:"作品タイトル 2",description:"作品の紹介文です。"}
+]
+}
 };
 
-function showCreator(id) {
-  const creator = creators[id];
+function showCreator(id){
+const creator=creators[id];
+document.getElementById("home").hidden=true;
+document.getElementById("detail").hidden=false;
+document.getElementById("creatorName").textContent=creator.name;
+document.getElementById("creatorBio").textContent=creator.bio;
 
-  document.getElementById("home").hidden = true;
-  document.getElementById("detail").hidden = false;
-  document.getElementById("creatorName").textContent = creator.name;
-  document.getElementById("creatorBio").textContent = creator.bio;
-
-  const photo = document.getElementById("profilePhoto");
-  photo.replaceChildren();
-
-  if (creator.photo) {
-    const img = document.createElement("img");
-    img.src = creator.photo;
-    img.alt = "プロフィール写真";
-    photo.appendChild(img);
-  } else {
-    photo.textContent = "プロフィール画像";
-  }
-
-  const works = document.getElementById("works");
-  works.replaceChildren();
-
-  creator.works.forEach(work => {
-    const div = document.createElement("div");
-    div.className = "work";
-
-    const title = document.createElement("h3");
-    title.textContent = work.title;
-
-    if (work.video) {
-      const sampleTitle = document.createElement("div");
-      sampleTitle.className = "sample-title";
-      sampleTitle.textContent = "サンプル動画";
-
-      const video = document.createElement("video");
-      video.className = "sample-video";
-      video.src = work.video;
-      video.controls = true;
-      video.playsInline = true;
-      video.preload = "metadata";
-
-      div.append(title, sampleTitle, video);
-    } else {
-      div.appendChild(title);
-    }
-
-    const desc = document.createElement("p");
-    desc.textContent = work.description;
-
-    const link = document.createElement("a");
-    link.className = "link";
-    link.href = affiliateLink;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer sponsored";
-    link.textContent = "本編はこちら（PR）";
-
-    div.append(desc, link);
-    works.appendChild(div);
-  });
-
-  window.scrollTo(0, 0);
+const photo=document.getElementById("profilePhoto");
+photo.replaceChildren();
+if(creator.photo){
+const img=document.createElement("img");
+img.src=creator.photo;
+img.alt="プロフィール写真";
+photo.appendChild(img);
+}else{
+photo.textContent="プロフィール画像";
 }
 
-function showHome() {
-  document.getElementById("detail").hidden = true;
-  document.getElementById("home").hidden = false;
-  window.scrollTo(0, 0);
+const works=document.getElementById("works");
+works.replaceChildren();
+
+creator.works.forEach(work=>{
+const div=document.createElement("div");
+div.className="work";
+
+const title=document.createElement("h3");
+title.textContent=work.title;
+div.appendChild(title);
+
+if(work.video){
+const sampleTitle=document.createElement("div");
+sampleTitle.className="sample-title";
+sampleTitle.textContent="サンプル動画";
+
+const video=document.createElement("video");
+video.className="sample-video";
+video.src=work.video;
+video.controls=true;
+video.playsInline=true;
+video.preload="metadata";
+div.append(sampleTitle,video);
+}
+
+const desc=document.createElement("p");
+desc.className="work-description";
+desc.textContent=work.description;
+
+const link=document.createElement("a");
+link.className="link";
+link.href=affiliateLink;
+link.target="_blank";
+link.rel="noopener noreferrer sponsored";
+link.textContent="本編はこちら（PR）";
+
+div.append(desc,link);
+works.appendChild(div);
+});
+
+window.scrollTo(0,0);
+}
+
+function showHome(){
+document.getElementById("detail").hidden=true;
+document.getElementById("home").hidden=false;
+window.scrollTo(0,0);
 }
 </script>
-
 </body>
 </html>
