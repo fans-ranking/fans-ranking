@@ -23,6 +23,7 @@ button,.link{display:block;width:100%;padding:14px;background:#d52c67;color:whit
 .back-button{background:#444}
 .work{margin:14px 0}
 .work h3{font-size:20px;line-height:1.6;overflow-wrap:anywhere;margin-top:0}
+.work-photo{width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:10px;display:block;margin:12px 0;background:#111}
 .sample-title{font-size:16px;font-weight:bold;margin:18px 0 10px}
 .sample-video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:10px;object-fit:contain}
 .work-description{color:#ddd!important;font-size:14px;line-height:1.9;margin-top:16px}
@@ -42,6 +43,7 @@ main{padding:16px}
 <div class="logo">Fans</div>
 <p>お気に入りのクリエイターと作品を見つけよう</p>
 </header>
+
 <main>
 <section id="home">
 <h2>クリエイター一覧</h2>
@@ -54,6 +56,7 @@ main{padding:16px}
 <p>プロフィール・作品紹介</p>
 <button onclick="showCreator('a')">プロフィールを見る</button>
 </div>
+
 <div class="card">
 <div class="photo"><span>プロフィール画像</span></div>
 <h3 class="creator-name">クリエイター B</h3>
@@ -75,11 +78,10 @@ main{padding:16px}
 <p class="notice">※掲載素材は出演者全員の成人確認および掲載許可が取れたものに限ります。</p>
 <p class="notice">※本ページにはアフィリエイト広告を含みます（PR）。</p>
 </main>
+
 <footer>© Fans</footer>
 
 <script>
-const affiliateLink="https://mfco.link/r/ygWySVtvCm1Dzucg89CsjpuY";
-
 const creators={
 a:{
 name:"【獣会】素人『アオハル』ガチ堕ちch",
@@ -89,15 +91,20 @@ works:[
 {
 title:"でるぅっ♡デるぅっ♡♡イぐぅ、イグゥ、イぐぅ♡♡",
 description:"大人気のゆうちゃんが3度目の登場！今回は地元デートで見せる普段の可愛らしい素顔から、ホテルでの大胆な姿まで収録。過去作を超える驚きの変化と、敏感なリアクションは必見。可愛いだけじゃない、ゆうちゃんの新たな魅力が詰まった長編作品！",
-video:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/sample.mp4%20.mov"
+video:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/sample.mp4%20.mov",
+affiliate:"https://mfco.link/r/ygWySVtvCm1Dzucg89CsjpuY"
 },
 {
-title:"作品タイトル 2",
-description:"作品の紹介文です。"
+title:"雑魚ま◯こ生◯会長、イキましゅう♡イッグぅぅ♡♡♡オォぉッ♡",
+image:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/IMG_0742.WEBP",
+description:"茨城県の田舎に住むひなちゃん（18歳）が登場！アオハルch開設当初から交流を続け、ついに念願の初対面が実現。合流して間もなく、同じクラスの同級生と偶然遭遇するという予想外のハプニングも！普段は周囲から頼られる生徒会長としての顔と、撮影で見せる普段とは違った表情。そのギャップが見どころの長編作品です。",
+video:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/output_20261217_113806004.MP4",
+affiliate:"https://mfco.link/r/jtdMTVGeEQ8mwHjPzrRjAMyk"
 },
 {
 title:"作品タイトル 3",
-description:"作品の紹介文です。"
+description:"作品の紹介文です。",
+affiliate:"https://mfco.link/r/ygWySVtvCm1Dzucg89CsjpuY"
 }
 ]
 },
@@ -121,6 +128,7 @@ document.getElementById("creatorBio").textContent=creator.bio;
 
 const photo=document.getElementById("profilePhoto");
 photo.replaceChildren();
+
 if(creator.photo){
 const img=document.createElement("img");
 img.src=creator.photo;
@@ -141,6 +149,15 @@ const title=document.createElement("h3");
 title.textContent=work.title;
 div.appendChild(title);
 
+if(work.image){
+const image=document.createElement("img");
+image.className="work-photo";
+image.src=work.image;
+image.alt="作品画像";
+image.loading="lazy";
+div.appendChild(image);
+}
+
 if(work.video){
 const sampleTitle=document.createElement("div");
 sampleTitle.className="sample-title";
@@ -159,14 +176,18 @@ const desc=document.createElement("p");
 desc.className="work-description";
 desc.textContent=work.description;
 
+div.appendChild(desc);
+
+if(work.affiliate){
 const link=document.createElement("a");
 link.className="link";
-link.href=affiliateLink;
+link.href=work.affiliate;
 link.target="_blank";
 link.rel="noopener noreferrer sponsored";
 link.textContent="本編はこちら（PR）";
+div.appendChild(link);
+}
 
-div.append(desc,link);
 works.appendChild(div);
 });
 
