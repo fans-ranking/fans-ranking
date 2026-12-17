@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fans | クリエイター紹介</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#111;color:#fff;font-family:sans-serif;line-height:1.7}
@@ -23,7 +24,7 @@ button,.link{display:block;width:100%;padding:14px;background:#d52c67;color:whit
 .back-button{background:#444}
 .work{margin:14px 0}
 .work h3{font-size:20px;line-height:1.6;overflow-wrap:anywhere;margin-top:0}
-.work-photo{width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:10px;display:block;margin:12px 0;background:#111}
+.work-photo{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:10px;margin:12px 0;background:#111}
 .sample-title{font-size:16px;font-weight:bold;margin:18px 0 10px}
 .sample-video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:10px;object-fit:contain}
 .work-description{color:#ddd!important;font-size:14px;line-height:1.9;margin-top:16px}
@@ -31,6 +32,7 @@ button,.link{display:block;width:100%;padding:14px;background:#d52c67;color:whit
 .notice{font-size:12px;color:#aaa;margin-top:25px}
 footer{text-align:center;padding:30px;color:#888;font-size:12px}
 [hidden]{display:none!important}
+
 @media(max-width:500px){
 .creators{grid-template-columns:1fr}
 .photo{height:220px}
@@ -38,6 +40,7 @@ main{padding:16px}
 }
 </style>
 </head>
+
 <body>
 <header>
 <div class="logo">Fans</div>
@@ -45,9 +48,12 @@ main{padding:16px}
 </header>
 
 <main>
+
 <section id="home">
 <h2>クリエイター一覧</h2>
+
 <div class="creators">
+
 <div class="card">
 <div class="photo">
 <img src="https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/IMG_0736.webp" alt="クリエイターのプロフィール写真">
@@ -63,51 +69,74 @@ main{padding:16px}
 <p>プロフィール・作品紹介</p>
 <button onclick="showCreator('b')">プロフィールを見る</button>
 </div>
+
 </div>
 </section>
 
 <section id="detail" hidden>
 <button class="back-button" onclick="showHome()">← 一覧に戻る</button>
-<div class="photo" id="profilePhoto"><span>プロフィール画像</span></div>
+
+<div class="photo" id="profilePhoto">
+<span>プロフィール画像</span>
+</div>
+
 <h2 id="creatorName"></h2>
 <p id="creatorBio"></p>
+
 <h2>作品一覧</h2>
 <div id="works"></div>
 </section>
 
 <p class="notice">※掲載素材は出演者全員の成人確認および掲載許可が取れたものに限ります。</p>
 <p class="notice">※本ページにはアフィリエイト広告を含みます（PR）。</p>
+
 </main>
 
 <footer>© Fans</footer>
 
 <script>
 const creators={
+
 a:{
 name:"【獣会】素人『アオハル』ガチ堕ちch",
 bio:"出演者や作品の魅力を紹介するチャンネル。最新の作品情報を掲載しています。",
 photo:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/IMG_0736.webp",
+
 works:[
+
 {
 title:"でるぅっ♡デるぅっ♡♡イぐぅ、イグゥ、イぐぅ♡♡",
+
+image:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/IMG_0737.WEBP",
+
 description:"大人気のゆうちゃんが3度目の登場！今回は地元デートで見せる普段の可愛らしい素顔から、ホテルでの大胆な姿まで収録。過去作を超える驚きの変化と、敏感なリアクションは必見。可愛いだけじゃない、ゆうちゃんの新たな魅力が詰まった長編作品！",
+
 video:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/sample.mp4%20.mov",
+
 affiliate:"https://mfco.link/r/ygWySVtvCm1Dzucg89CsjpuY"
 },
+
 {
 title:"雑魚ま◯こ生◯会長、イキましゅう♡イッグぅぅ♡♡♡オォぉッ♡",
+
 image:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/IMG_0742.WEBP",
+
 description:"茨城県の田舎に住むひなちゃん（18歳）が登場！アオハルch開設当初から交流を続け、ついに念願の初対面が実現。合流して間もなく、同じクラスの同級生と偶然遭遇するという予想外のハプニングも！普段は周囲から頼られる生徒会長としての顔と、撮影で見せる普段とは違った表情。そのギャップが見どころの長編作品です。",
+
 video:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/output_20261217_113806004.MP4",
+
 affiliate:"https://mfco.link/r/jtdMTVGeEQ8mwHjPzrRjAMyk"
 },
+
 {
 title:"作品タイトル 3",
 description:"作品の紹介文です。",
 affiliate:"https://mfco.link/r/ygWySVtvCm1Dzucg89CsjpuY"
 }
+
 ]
 },
+
 b:{
 name:"クリエイター B",
 bio:"プロフィール紹介文をここに掲載します。",
@@ -117,12 +146,16 @@ works:[
 {title:"作品タイトル 2",description:"作品の紹介文です。"}
 ]
 }
+
 };
 
 function showCreator(id){
+
 const creator=creators[id];
+
 document.getElementById("home").hidden=true;
 document.getElementById("detail").hidden=false;
+
 document.getElementById("creatorName").textContent=creator.name;
 document.getElementById("creatorBio").textContent=creator.bio;
 
@@ -142,6 +175,7 @@ const works=document.getElementById("works");
 works.replaceChildren();
 
 creator.works.forEach(work=>{
+
 const div=document.createElement("div");
 div.className="work";
 
@@ -169,13 +203,13 @@ video.src=work.video;
 video.controls=true;
 video.playsInline=true;
 video.preload="metadata";
+
 div.append(sampleTitle,video);
 }
 
 const desc=document.createElement("p");
 desc.className="work-description";
 desc.textContent=work.description;
-
 div.appendChild(desc);
 
 if(work.affiliate){
@@ -189,6 +223,7 @@ div.appendChild(link);
 }
 
 works.appendChild(div);
+
 });
 
 window.scrollTo(0,0);
@@ -199,6 +234,7 @@ document.getElementById("detail").hidden=true;
 document.getElementById("home").hidden=false;
 window.scrollTo(0,0);
 }
+
 </script>
 </body>
 </html>
