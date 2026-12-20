@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fans-ranking-dhy.pages.dev/sitemap.xml
