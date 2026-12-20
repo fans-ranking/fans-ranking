@@ -5,6 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fans | クリエイター紹介</title>
+<meta name="description" content="Fansは、注目のクリエイターと作品を紹介するサイトです。プロフィールや作品情報をまとめてチェックできます。">
+<link rel="canonical" href="https://fans-ranking-dhy.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fans">
+<meta property="og:title" content="Fans | クリエイター紹介">
+<meta property="og:description" content="Fansは、注目のクリエイターと作品を紹介するサイトです。プロフィールや作品情報をまとめてチェックできます。">
+<meta property="og:url" content="https://fans-ranking-dhy.pages.dev/">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<meta name="rating" content="adult">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#111;color:#fff;font-family:sans-serif;line-height:1.7}
@@ -36,11 +46,30 @@ footer{text-align:center;padding:30px;color:#888;font-size:12px}
 .photo{height:220px}
 main{padding:16px}
 }
+h1.logo{margin:0}
+.clickable{cursor:pointer}
+.card-meta{color:#ff7aa8!important;font-weight:bold}
+.age-gate{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+.age-gate[hidden]{display:none!important}
+.age-box{width:100%;max-width:420px;background:#202020;border-radius:16px;padding:28px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.age-box h2{margin-top:0}
+.age-actions{display:grid;gap:12px;margin-top:20px}
+.age-leave{background:#444}
 </style>
 </head>
 <body>
+<div id="ageGate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+<div class="age-box">
+<h2 id="ageTitle">年齢確認</h2>
+<p>このサイトは18歳以上の方を対象としています。あなたは18歳以上ですか？</p>
+<div class="age-actions">
+<button type="button" onclick="confirmAge()">18歳以上です</button>
+<button type="button" class="age-leave" onclick="leaveSite()">18歳未満です</button>
+</div>
+</div>
+</div>
 <header>
-<div class="logo">Fans</div>
+<h1 class="logo">Fans</h1>
 <p>お気に入りのクリエイターと作品を見つけよう</p>
 </header>
 
@@ -52,21 +81,21 @@ main{padding:16px}
 <div class="creators">
 
 <div class="card">
-<div class="photo">
-<img src="https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/IMG_0736.webp" alt="クリエイターのプロフィール写真">
+<div class="photo clickable" onclick="showCreator('a')">
+<img src="https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/IMG_0736.webp" alt="【獣会】 素人『アオハル』 ガチ堕ちch プロフィール写真">
 </div>
-<h3 class="creator-name">【獣会】素人『アオハル』ガチ堕ちch</h3>
-<p>プロフィール・作品紹介</p>
-<button onclick="showCreator('a')">プロフィールを見る</button>
+<h3 class="creator-name clickable" onclick="showCreator('a')">【獣会】素人『アオハル』ガチ堕ちch</h3>
+<p class="card-meta">作品3件</p><p>プロフィール・作品紹介</p>
+<button aria-label="【獣会】 素人『アオハル』 ガチ堕ちchのプロフィールを見る" onclick="showCreator('a')">プロフィールを見る</button>
 </div>
 
 <div class="card">
-<div class="photo">
+<div class="photo clickable" onclick="showCreator('b')">
 <img src="https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/IMG_0754.webp" alt="宮田富本 プロフィール写真">
 </div>
-<h3 class="creator-name">宮田富本</h3>
-<p>プロフィール・作品紹介</p>
-<button onclick="showCreator('b')">プロフィールを見る</button>
+<h3 class="creator-name clickable" onclick="showCreator('b')">宮田富本</h3>
+<p class="card-meta">作品1件</p><p>プロフィール・作品紹介</p>
+<button aria-label="宮田富本のプロフィールを見る" onclick="showCreator('b')">プロフィールを見る</button>
 </div>
 
 </div>
@@ -142,6 +171,8 @@ affiliate:"https://mfco.link/r/PF52vHbmQ7XjfAGAe5254FQP"
 function showCreator(id){
 
 const creator=creators[id];
+history.replaceState(null,"","#creator-"+id);
+document.title=creator.name+" | Fans";
 document.getElementById("home").hidden=true;
 document.getElementById("detail").hidden=false;
 
@@ -217,11 +248,19 @@ window.scrollTo(0,0);
 }
 
 function showHome(){
+history.replaceState(null,"",location.pathname);
+document.title="Fans | クリエイター紹介";
 document.getElementById("detail").hidden=true;
 document.getElementById("home").hidden=false;
 window.scrollTo(0,0);
 }
 
+function confirmAge(){sessionStorage.setItem("fansAgeConfirmed","1");document.getElementById("ageGate").hidden=true;}
+function leaveSite(){location.href="https://www.google.com/";}
+if(sessionStorage.getItem("fansAgeConfirmed")==="1"){document.getElementById("ageGate").hidden=true;}
+function openFromHash(){const match=location.hash.match(/^#creator-([ab])$/);if(match){showCreator(match[1]);}}
+window.addEventListener("hashchange",openFromHash);
+openFromHash();
 </script>
 </body>
 </html>
