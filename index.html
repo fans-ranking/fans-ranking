@@ -214,11 +214,11 @@ affiliate:"https://mfco.link/r/xeF2dU5qZkSARdPk2EACsZWT"
 }
 };
 
-function showCreator(id){
+function showCreator(id,updateHistory){
 const creator=creators[id];
 if(!creator)return;
 
-history.replaceState(null,"","#creator-"+id);
+if(updateHistory!==false)history.pushState(null,"","/creator-"+id);
 document.title=creator.name+" | Fans";
 
 document.getElementById("home").hidden=true;
@@ -294,8 +294,8 @@ works.appendChild(div);
 window.scrollTo(0,0);
 }
 
-function showHome(){
-history.replaceState(null,"",location.pathname);
+function showHome(updateHistory){
+if(updateHistory!==false)history.pushState(null,"","/");
 document.title="Fans | クリエイター紹介";
 document.getElementById("detail").hidden=true;
 document.getElementById("home").hidden=false;
@@ -315,15 +315,15 @@ if(sessionStorage.getItem("fansAgeConfirmed")==="1"){
 document.getElementById("ageGate").hidden=true;
 }
 
-function openFromHash(){
-const match=location.hash.match(/^#creator-([abc])$/);
+function showFromUrl(){
+const pathMatch=location.pathname.match(/^\/creator-([abc])\/?$/);const hashMatch=location.hash.match(/^#creator-([abc])$/);const match=pathMatch||hashMatch;
 if(match){
-showCreator(match[1]);
+if(hashMatch&&!pathMatch)history.replaceState(null,"","/creator-"+match[1]);showCreator(match[1],false);}else{showHome(false);
 }
 }
 
-window.addEventListener("hashchange",openFromHash);
-openFromHash();
+window.addEventListener("popstate",showFromUrl);window.addEventListener("hashchange",showFromUrl);
+showFromUrl();
 </script>
 
 </body>
