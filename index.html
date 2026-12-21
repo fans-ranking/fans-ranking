@@ -4,17 +4,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Fans | クリエイター紹介</title>
+
 <meta name="description" content="Fansは、注目のクリエイターと作品を紹介するサイトです。プロフィールや作品情報をまとめてチェックできます。">
+
 <link rel="canonical" href="https://fans-ranking-dhy.pages.dev/">
+
+<!-- OGP設定 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fans">
 <meta property="og:title" content="Fans | クリエイター紹介">
-<meta property="og:description" content="Fansは、注目のクリエイターと作品を紹介するサイトです。プロフィールや作品情報をまとめてチェックできます。">
+<meta property="og:description" content="お気に入りのクリエイターと作品を見つけよう。">
 <meta property="og:url" content="https://fans-ranking-dhy.pages.dev/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://fans-ranking-dhy.pages.dev/ogp.png">
+<meta property="og:image:width" content="1712">
+<meta property="og:image:height" content="896">
+<meta property="og:image:alt" content="Fans クリエイター紹介・作品情報">
+
+<!-- X用画像設定 -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fans | クリエイター紹介">
+<meta name="twitter:description" content="お気に入りのクリエイターと作品を見つけよう。">
+<meta name="twitter:image" content="https://fans-ranking-dhy.pages.dev/ogp.png">
+
 <meta name="robots" content="index,follow">
 <meta name="rating" content="adult">
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#111;color:#fff;font-family:sans-serif;line-height:1.7}
@@ -57,7 +73,10 @@ h1.logo{margin:0}
 .age-leave{background:#444}
 </style>
 </head>
+
 <body>
+
+<!-- 年齢確認 -->
 <div id="ageGate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
 <div class="age-box">
 <h2 id="ageTitle">年齢確認</h2>
@@ -68,6 +87,7 @@ h1.logo{margin:0}
 </div>
 </div>
 </div>
+
 <header>
 <h1 class="logo">Fans</h1>
 <p>お気に入りのクリエイターと作品を見つけよう</p>
@@ -82,11 +102,12 @@ h1.logo{margin:0}
 
 <div class="card">
 <div class="photo clickable" onclick="showCreator('a')">
-<img src="https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/IMG_0736.webp" alt="【獣会】 素人『アオハル』 ガチ堕ちch プロフィール写真">
+<img src="https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/IMG_0736.webp" alt="【獣会】素人『アオハル』ガチ堕ちch プロフィール写真">
 </div>
 <h3 class="creator-name clickable" onclick="showCreator('a')">【獣会】素人『アオハル』ガチ堕ちch</h3>
-<p class="card-meta">作品3件</p><p>プロフィール・作品紹介</p>
-<button aria-label="【獣会】 素人『アオハル』 ガチ堕ちchのプロフィールを見る" onclick="showCreator('a')">プロフィールを見る</button>
+<p class="card-meta">作品3件</p>
+<p>プロフィール・作品紹介</p>
+<button aria-label="アオハルchのプロフィールを見る" onclick="showCreator('a')">プロフィールを見る</button>
 </div>
 
 <div class="card">
@@ -94,16 +115,19 @@ h1.logo{margin:0}
 <img src="https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/IMG_0754.webp" alt="宮田富本 プロフィール写真">
 </div>
 <h3 class="creator-name clickable" onclick="showCreator('b')">宮田富本</h3>
-<p class="card-meta">作品1件</p><p>プロフィール・作品紹介</p>
+<p class="card-meta">作品1件</p>
+<p>プロフィール・作品紹介</p>
 <button aria-label="宮田富本のプロフィールを見る" onclick="showCreator('b')">プロフィールを見る</button>
 </div>
+
 <div class="card">
 <div class="photo clickable" onclick="showCreator('c')">
-<img src="https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/asahiya-profile.jpg" alt="朝日屋あさひ☀️🌱 プロフィール写真">
+<img src="https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/asahiya-profile.jpg" alt="朝日屋あさひ プロフィール写真">
 </div>
 <h3 class="creator-name clickable" onclick="showCreator('c')">朝日屋あさひ☀️🌱</h3>
-<p class="card-meta">作品1件</p><p>プロフィール・作品紹介</p>
-<button aria-label="朝日屋あさひ☀️🌱のプロフィールを見る" onclick="showCreator('c')">プロフィールを見る</button>
+<p class="card-meta">作品1件</p>
+<p>プロフィール・作品紹介</p>
+<button aria-label="朝日屋あさひのプロフィールを見る" onclick="showCreator('c')">プロフィールを見る</button>
 </div>
 
 </div>
@@ -115,6 +139,7 @@ h1.logo{margin:0}
 <div class="photo" id="profilePhoto">
 <span>プロフィール画像</span>
 </div>
+
 <h2 id="creatorName"></h2>
 <p id="creatorBio"></p>
 
@@ -135,7 +160,6 @@ a:{
 name:"【獣会】素人『アオハル』ガチ堕ちch",
 bio:"出演者や作品の魅力を紹介するチャンネル。最新の作品情報を掲載しています。",
 photo:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/IMG_0736.webp",
-
 works:[
 {
 title:"でるぅっ♡デるぅっ♡♡イぐぅ、イグゥ、イぐぅ♡♡",
@@ -173,8 +197,7 @@ video:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/%E5%AE%A
 affiliate:"https://mfco.link/r/PF52vHbmQ7XjfAGAe5254FQP"
 }
 ]
-}
-,
+},
 c:{
 name:"朝日屋あさひ☀️🌱",
 bio:"プロフィール・作品紹介",
@@ -183,7 +206,7 @@ works:[
 {
 title:"お前はわしのじゃ♡ チェーン〇ーマン 他の悪魔と契約しようとした僕に激おこのパ〇ーちゃん 独占欲丸出し 手コキ＆足コキ（11分28秒）",
 image:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/asahiya-work1.jpg",
-description:"激おこと独占欲に満ちた〇ワーちゃんに身体も心も支配される足コキ＆手コキ動画です。",
+description:"激おこと独占欲に満ちたキャラクターをテーマにした作品です。",
 video:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/asahiya-sample1.mp4",
 affiliate:"https://mfco.link/r/xeF2dU5qZkSARdPk2EACsZWT"
 }
@@ -192,10 +215,12 @@ affiliate:"https://mfco.link/r/xeF2dU5qZkSARdPk2EACsZWT"
 };
 
 function showCreator(id){
-
 const creator=creators[id];
+if(!creator)return;
+
 history.replaceState(null,"","#creator-"+id);
 document.title=creator.name+" | Fans";
+
 document.getElementById("home").hidden=true;
 document.getElementById("detail").hidden=false;
 
@@ -204,6 +229,7 @@ document.getElementById("creatorBio").textContent=creator.bio;
 
 const photo=document.getElementById("profilePhoto");
 photo.replaceChildren();
+
 if(creator.photo){
 const img=document.createElement("img");
 img.src=creator.photo;
@@ -217,7 +243,6 @@ const works=document.getElementById("works");
 works.replaceChildren();
 
 creator.works.forEach(work=>{
-
 const div=document.createElement("div");
 div.className="work";
 
@@ -264,7 +289,6 @@ div.appendChild(link);
 }
 
 works.appendChild(div);
-
 });
 
 window.scrollTo(0,0);
@@ -278,12 +302,29 @@ document.getElementById("home").hidden=false;
 window.scrollTo(0,0);
 }
 
-function confirmAge(){sessionStorage.setItem("fansAgeConfirmed","1");document.getElementById("ageGate").hidden=true;}
-function leaveSite(){location.href="https://www.google.com/";}
-if(sessionStorage.getItem("fansAgeConfirmed")==="1"){document.getElementById("ageGate").hidden=true;}
-function openFromHash(){const match=location.hash.match(/^#creator-([abc])$/);if(match){showCreator(match[1]);}}
+function confirmAge(){
+sessionStorage.setItem("fansAgeConfirmed","1");
+document.getElementById("ageGate").hidden=true;
+}
+
+function leaveSite(){
+location.href="https://www.google.com/";
+}
+
+if(sessionStorage.getItem("fansAgeConfirmed")==="1"){
+document.getElementById("ageGate").hidden=true;
+}
+
+function openFromHash(){
+const match=location.hash.match(/^#creator-([abc])$/);
+if(match){
+showCreator(match[1]);
+}
+}
+
 window.addEventListener("hashchange",openFromHash);
 openFromHash();
 </script>
+
 </body>
 </html>
