@@ -104,9 +104,14 @@ function showHome(updateHistory){if(updateHistory!==false)history.pushState(null
 function confirmAge(){sessionStorage.setItem("fansAgeConfirmed","1");document.getElementById("ageGate").hidden=true;}
 function leaveSite(){location.href="https://www.google.com/";}
 if(sessionStorage.getItem("fansAgeConfirmed")==="1"){document.getElementById("ageGate").hidden=true;}
-function showFromUrl(){const pathMatch=location.pathname.match(/^\/creator-([abcd])\/?$/);const hashMatch=location.hash.match(/^#creator-([abc])$/);const match=pathMatch||hashMatch;if(match){if(hashMatch&&!pathMatch)history.replaceState(null,"","/creator-"+match[1]);showCreator(match[1],false);}else{showHome(false);}}
+function showFromUrl(){const pathMatch=location.pathname.match(/^\/creator-([abcde])\/?$/);const hashMatch=location.hash.match(/^#creator-([abcde])$/);const match=pathMatch||hashMatch;if(match){if(hashMatch&&!pathMatch)history.replaceState(null,"","/creator-"+match[1]);showCreator(match[1],false);}else{showHome(false);}}
 window.addEventListener("popstate",showFromUrl);window.addEventListener("hashchange",showFromUrl);
 showFromUrl();
 </script>
 </body>
 </html>
+<script>
+creators.e={name:"花@個別指導はな先生",bio:"プロフィール・作品紹介",photo:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/hana-profile.jpg",works:[{title:"サンタバイト後お持ち帰り➡飲尿プレイを楽しみましたｗｗ",image:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/hana-work1.jpg",description:"クリスマスバイトのあと、まさかのお持ち帰り…🥹 散歩にカラオケ、飲尿にご奉仕まで、過激すぎるお願いに花はドキドキしっぱなしでした。聖なる夜に少し開放的になっちゃった花の姿、見てくれますか？🌸 クリスマスが終わったら消しちゃうかもなので、今のうちに見てね。",video:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/hana-sample1.mp4",affiliate:"https://mfco.link/r/wUjAwf4VMcqWkr59i2Ndc9cP"}]};
+var hanaCards=document.querySelectorAll('.card');hanaCards[hanaCards.length-1].insertAdjacentHTML('afterend','<div class="card"><div class="photo clickable" onclick="showCreator(\'e\')"><img src="https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/hana-profile.jpg" alt="花@個別指導はな先生 プロフィール写真"></div><h3 class="creator-name clickable" onclick="showCreator(\'e\')">花@個別指導はな先生</h3><p class="card-meta">作品1件</p><p>プロフィール・作品紹介</p><button aria-label="花@個別指導はな先生のプロフィールを見る" onclick="showCreator(\'e\')">プロフィールを見る</button></div>');
+showFromUrl();
+</script>
