@@ -186,3 +186,16 @@ body{background:#fff;color:#222}header{background:#fff;color:#111;text-align:cen
   if(m&&window.openWork)openWork(m[1],parseInt(m[2],10));
 })();
 </script>
+<script>
+/* 旧クリエイターカード非表示 */
+(function(){
+  var home=document.getElementById('home');
+  if(!home)return;
+  home.querySelectorAll('button').forEach(function(b){
+    if(b.textContent.indexOf('プロフィールを見る')===-1)return;
+    var el=b;
+    while(el.parentElement&&el.parentElement!==home)el=el.parentElement;
+    el.style.display='none';
+  });
+})();
+</script>
