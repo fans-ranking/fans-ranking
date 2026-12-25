@@ -157,3 +157,14 @@ body{background:#fff;color:#222}header{background:#fff;color:#111;text-align:cen
 </script>
 <style>#home .creators{display:none!important}</style>
 </style>
+<script>
+/* 成人確認・掲載許可の注記 */
+(function(){
+  var home=document.getElementById('home');
+  if(!home||home.querySelector('.notice'))return;
+  var p=document.createElement('p');
+  p.className='notice';
+  p.textContent='※本サイトは成人向けコンテンツを含みます。掲載クリエイターは全員18歳以上であることを確認済みで、掲載許可を得ています。';
+  home.appendChild(p);
+})();
+</script>
