@@ -168,3 +168,21 @@ body{background:#fff;color:#222}header{background:#fff;color:#111;text-align:cen
   if(notice)home.insertBefore(wrap,notice);else home.appendChild(wrap);
 })();
 </script>
+<script>
+/* 作品画像・作品リンク補正 */
+(function(){
+  var order=[['a',0],['b',0],['e',0],['d',0],['a',1],['b',1],['a',2],['b',2],['c',0]];
+  var cards=document.querySelectorAll('.work-card');
+  order.forEach(function(p,i){
+    var card=cards[i];
+    if(!card||typeof creators==='undefined')return;
+    var c=creators[p[0]];if(!c)return;
+    var w=c.works[p[1]];if(!w)return;
+    var img=card.querySelector('img');
+    if(img)img.src=w.image||w.img;
+    card.href='/creator-'+p[0]+'#work-'+p[0]+'-'+p[1];
+  });
+  var m=location.hash.match(/^#work-([a-e])-(\d+)$/);
+  if(m&&window.openWork)openWork(m[1],parseInt(m[2],10));
+})();
+</script>
