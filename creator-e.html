@@ -196,3 +196,18 @@ body{background:#fff;color:#222}header{background:#fff;color:#111;text-align:cen
   if(m)single(m[1],parseInt(m[2],10));
 })();
 </script>
+<script>
+/* 作品単体表示：プロフィール枠も非表示 */
+(function(){
+  var prev=window.openWork;
+  if(typeof prev!=='function')return;
+  window.openWork=function(id,idx){
+    var r=prev(id,idx);
+    var d=document.getElementById('detail');
+    if(d)d.querySelectorAll('img').forEach(function(img){if(!img.closest('.work')&&img.parentElement)img.parentElement.style.display='none';});
+    return r;
+  };
+  var m=location.hash.match(/^#work-([a-e])-(\d+)$/);
+  if(m)window.openWork(m[1],parseInt(m[2],10));
+})();
+</script>
