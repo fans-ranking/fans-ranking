@@ -127,3 +127,31 @@ body{background:#fff;color:#222}header{background:#fff;color:#111;text-align:cen
   if(m&&m[1]==='e')openWork('e',parseInt(m[2],10));
 })();
 </script>
+<script>
+/* 旧クリエイターカード非表示・作品タイトル統一 */
+(function(){
+  var home=document.getElementById('home');
+  if(home){
+    home.querySelectorAll('button').forEach(function(b){
+      if(b.textContent.indexOf('プロフィールを見る')===-1)return;
+      var el=b;
+      while(el.parentElement&&el.parentElement!==home)el=el.parentElement;
+      el.style.display='none';
+    });
+  }
+  var titles=[
+    'でるぅっ♡デるぅっ♡♡イぐぅ、イグゥ、イぐぅ♡♡',
+    '昼休憩中の看護師をガチナンパ 休憩時間延長させてバカシコSEXしました',
+    'サンタバイト後お持ち帰り➡飲尿プレイを楽しみましたｗｗ',
+    '大人気レジェンド りおちゃん とイチャラブSEXしてきました。',
+    '雑魚ま◯こ生◯会長、イキましゅう♡イッグぅぅ♡♡♡オォぉッ♡',
+    '相席屋にいた爆美女2人組と飲んで吸っての大乱交 重盛さ〇美＆森〇澄似の爆美女2人組をお持ち帰りして大乱交した日',
+    'ちんぢんのことしかっ！ちんちんのことしか、考えられないでしゅぅぅっ♡',
+    '～クラブで見つけた2人をお持ち帰り宅飲みベロベロ乱交しちゃいました～',
+    'お前はわしのじゃ♡ チェーン〇ーマン 他の悪魔と契約しようとした僕に激おこのパ〇ーちゃん 独占欲丸出し 手コキ＆足コキ（11分28秒）'
+  ];
+  document.querySelectorAll('.work-card .work-title').forEach(function(el,i){
+    if(titles[i])el.textContent=titles[i];
+  });
+})();
+</script>
