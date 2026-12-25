@@ -222,3 +222,13 @@ addKaitoCard();
 if(location.hash==="#work-f-0"&&typeof openWork==="function")openWork("f",0);
 })();
 </script>
+<script>
+(function(){
+creators.f={name:"Kaito【美女と巨乳】",bio:"美女と巨乳",photo:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/kaito-work1.jpg",profile:"kaito-work1.jpg",works:[{title:"【本編顔出し】Gカップスレンダーなセフレにエロサンタコスさせてきました。元々エロい体がコスプレさせて更に際立っててやばすぎた。",description:"人肌恋しい季節、久しぶりに会ったGカップスレンダーなセフレにエロサンタコスを着せてみた。白くてエロい体にサンタコスが際立って、我慢できずに口内発射から中出しまで。背徳感たっぷりのクリスマス作品です。",image:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/kaito-work1.jpg",video:"https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/kaito-sample1.mp4",affiliate:"https://mfco.link/r/TYCUwYWAnP7RxtGfqqnoytmD",link:"https://mfco.link/r/TYCUwYWAnP7RxtGfqqnoytmD"}]};
+showFromUrl=function(){var m=location.pathname.match(/\/creator-([a-f])(?:\.html)?\/?$/);if(m){showCreator(m[1]);return;}var h=location.hash.match(/^#creator-([a-f])$/);if(h)showCreator(h[1]);else if(typeof showHome==="function")showHome();};
+function fixKaito(){var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);nodes.forEach(function(n){if(n.nodeValue.indexOf("全9件")>=0)n.nodeValue=n.nodeValue.replace("全9件","全10件");});document.querySelectorAll('a[href="/creator-f#work-f-0"]').forEach(function(a){if(!a.hasAttribute("data-kaito"))a.remove();});var cards=document.querySelectorAll(".work-card");if(!cards.length)return;var grid=cards[0].parentElement;if(!grid.querySelector("[data-kaito]")){var a=document.createElement("a");a.className="work-card";a.setAttribute("data-kaito","1");a.href="/creator-f#work-f-0";a.setAttribute("onclick","return openWork('f',0)");a.innerHTML='<div class="work-thumb"><img src="https://raw.githubusercontent.com/fans-ranking/fans-ranking/main/kaito-work1.jpg" alt="Kaito【美女と巨乳】" loading="lazy"><span class="play">▶</span></div><div class="work-body"><h3>【本編顔出し】Gカップスレンダーなセフレにエロサンタコスさせてきました。元々エロい体がコスプレさせて更に際立っててやばすぎた。</h3><p class="work-creator">Kaito【美女と巨乳】</p><span class="work-btn">フル動画を見る <span class="pr">PR</span></span></div>';grid.appendChild(a);}var asahi=null;grid.querySelectorAll(".work-card").forEach(function(c){if(c.textContent.indexOf("朝日屋あさひ")>=0)asahi=c;});if(asahi)grid.appendChild(asahi);}
+if(typeof showHome==="function"){var prevShowHome2=showHome;showHome=function(){prevShowHome2();fixKaito();};}
+fixKaito();
+if(location.hash==="#work-f-0"&&typeof openWork==="function")openWork("f",0);
+})();
+</script>
