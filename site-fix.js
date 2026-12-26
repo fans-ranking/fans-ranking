@@ -1,5 +1,5 @@
 (function(){'use strict';
-if(window.__fx20261227h)return;window.__fx20261227h=1;
+if(window.__fx20261227i)return;window.__fx20261227i=1;
 var path=location.pathname;
 var cm=path.match(/creator-([a-g])(?:\.html)?\/?$/);
 var pageId=cm?cm[1]:null;
@@ -75,7 +75,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function norm(w){w=w||{};return{title:w.title||w.name||'',image:w.image||w.thumbnail||w.thumb||w.img||w.poster||'',desc:w.desc||w.description||w.text||'',video:w.video||w.sampleVideo||w.videoUrl||w.sample||'',link:w.link||w.affiliate||w.url||w.purchaseUrl||w.affiliateUrl||''};}
 function baseName(s){return String(s||'').split('/').pop().split('?')[0];}
 function sameTitle(a,b){a=String(a||'').trim();b=String(b||'').trim();if(!a||!b)return false;if(a===b)return true;var s=a.length<b.length?a:b;var l=a.length<b.length?b:a;s=s.replace(/…$/,'');return s.length>=15&&l.indexOf(s)===0&&s.length/l.length>0.85;}
-function mergeWork(list,w){if(!w.title)return;for(var i=0;i<list.length;i++){var o=list[i];if(o.title===w.title||(w.image&&baseName(o.image)===baseName(w.image))||(w.link&&o.link===w.link)){if(w.title.length>o.title.length)o.title=w.title;if(!o.image)o.image=w.image;if((w.desc||'').length>(o.desc||'').length)o.desc=w.desc;if(!o.video)o.video=w.video;if(!o.link)o.link=w.link;return;}}list.push(w);}
+function mergeWork(list,w){if(!w.title||/^(\d+作品|全\d+(件|作品)|URL|noscript|<li>)$/.test(w.title))return;for(var i=0;i<list.length;i++){var o=list[i];if(o.title===w.title||(w.image&&baseName(o.image)===baseName(w.image))||(w.link&&o.link===w.link)){if(w.title.length>o.title.length)o.title=w.title;if(!o.image)o.image=w.image;if((w.desc||'').length>(o.desc||'').length)o.desc=w.desc;if(!o.video)o.video=w.video;if(!o.link)o.link=w.link;return;}}list.push(w);}
 function field(obj,name){
 var m=obj.match(new RegExp(name+'\\s*:\\s*"((?:\\\\.|[^"\\\\])*)"'));
 if(m){try{return JSON.parse('"'+m[1]+'"');}catch(e){return m[1];}}
@@ -213,7 +213,7 @@ var html='';
 if(isTop){
 html='<div class="fx-wrap"><h1 class="fx-h">作品一覧</h1><p class="fx-sub">全'+TOP.length+'件（下に引っ張ると並びが変わります）</p><div class="fx-grid">'+TOP.map(cardHTML).join('')+'</div><a class="fx-creators-link" href="/creators">クリエイター一覧</a></div>';
 }else if(isCreators){
-html='<div class="fx-wrap"><h1 class="fx-h">クリエイター一覧（7人）</h1><div class="fx-grid">'+KEYS.map(function(k){var c=DATA[k];return '<article class="fx-card fx-creator-card"><a href="/creator-'+k+'"><img class="fx-avatar" src="'+esc(c.photo)+'" alt="" width="112" height="112" loading="lazy" decoding="async"><h3 class="fx-creator-name">'+esc(c.name)+'</h3><p class="fx-count">'+c.works.length+'本</p></a></article>';}).join('')+'</div></div>';
+html='<div class="fx-wrap"><h1 class="fx-h">クリエイター一覧（7人）</h1><div class="fx-grid">'+KEYS.map(function(k){var c=DATA[k];return '<article class="fx-card fx-creator-card"><a href="/creator-'+k+'"><img class="fx-avatar" src="'+esc(c.photo)+'" alt="" width="112" height="112" loading="lazy" decoding="async"><h3 class="fx-creator-name">'+esc(c.name)+'</h3><p class="fx-count">'+COUNTS[k]+'本</p></a></article>';}).join('')+'</div></div>';
 }else if(pageId){
 var m=location.hash.match(new RegExp('^#work-'+pageId+'-(\\d+)$'));
 var idx=m?parseInt(m[1],10):-1;
