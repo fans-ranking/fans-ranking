@@ -410,12 +410,12 @@ function freeze(){
   document.addEventListener('click',function(){setTimeout(sync,0);setTimeout(sync,120);},true);
   window.addEventListener('hashchange',function(){setTimeout(sync,0);setTimeout(sync,120);});
 }
-setTimeout(freeze,2300);
+setTimeout(freeze,3300);
 })();
 /* fx-reveal: remove the hide-until-settled style after freeze */
 ;(function(){document.documentElement.classList.add('fx-loading');function r(){if(document.documentElement.classList.contains('fx-loading')){requestAnimationFrame(r);return;}var s=document.querySelector('style');if(s&&/visibility:hidden/.test(s.textContent))s.remove();}requestAnimationFrame(r);})();
 /* fx-reveal2: unconditional reveal */
-;(function(){var t0=performance.now();function r(){if(performance.now()-t0<2600){requestAnimationFrame(r);return;}document.querySelectorAll('style').forEach(function(s){if(/body\{visibility:hidden/.test(s.textContent))s.remove();});}requestAnimationFrame(r);})();
+;(function(){var t0=performance.now();function r(){if(performance.now()-t0<3300){requestAnimationFrame(r);return;}document.querySelectorAll('style').forEach(function(s){if(/body\{visibility:hidden/.test(s.textContent))s.remove();});}requestAnimationFrame(r);})();
 /* fx-route: hash navigation re-renders once via reload */
 ;(function(){var t0=performance.now();window.addEventListener('hashchange',function(){if(performance.now()-t0>3000)location.reload();});})();
-;(function(){var t0=performance.now();window.addEventListener('hashchange',function(){if(performance.now()-t0>2400)location.reload();});})();
+;(function(){var t0=performance.now();window.addEventListener('hashchange',function(){if(performance.now()-t0>2400)location.reload();});})();;
