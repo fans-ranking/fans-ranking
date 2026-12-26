@@ -1,423 +1,188 @@
-(function(){
-'use strict';
-var COUNTS={a:12,b:3,c:1,d:1,e:1,f:15,g:8};
+(function(){'use strict';
+if(window.__fx20261227)return;window.__fx20261227=1;
 var path=location.pathname;
 var cm=path.match(/creator-([a-g])(?:\.html)?\/?$/);
 var pageId=cm?cm[1]:null;
 var isCreators=/\/creators(?:\.html)?\/?$/.test(path);
-var isTop=!pageId&&!isCreators;
+var isTop=path==='/'||/\/index(?:\.html)?\/?$/.test(path);
+if(!pageId&&!isCreators&&!isTop)return;
+var COUNTS={a:12,b:3,c:1,d:1,e:1,f:15,g:8};
+var NAMES={a:'【獣会】素人『アオハル』ガチ堕ちch',b:'宮田富本',c:'朝日屋あさひ☀️🌱',d:'ジョン・ウィッグ',e:'花',f:'Kaito【美女と巨乳】',g:'いぶ'};
+var realTimeout=window.setTimeout.bind(window);
+var realClearTimeout=window.clearTimeout.bind(window);
+window.setInterval=function(){return 0;};
+window.clearInterval=function(){};
+window.MutationObserver=function(){this.observe=function(){};this.disconnect=function(){};this.takeRecords=function(){return[];};};
+function stop(e){e.stopImmediatePropagation();}
+window.addEventListener('scroll',stop,true);
+window.addEventListener('resize',stop,true);
+window.addEventListener('load',stop,true);
 var style=document.createElement('style');
-style.textContent='[hidden]{display:none!important}.age-gate[hidden]{display:none!important}'
-+'.work-card{display:flex!important;flex-direction:column!important;text-align:left!important;overflow:hidden}'
-+'.work-card>img{order:1;width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#eee}'
-+'.work-card>h3{order:2;font-size:14px!important;line-height:1.4!important;font-weight:700;text-align:left!important;margin:8px 10px 4px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}'
-+'.work-card>.creator-name{order:3;font-size:12px!important;color:#888!important;text-align:left!important;margin:0 10px 8px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}'
-+'.work-card>.btn{order:4;margin:auto 10px 10px!important;display:block;text-align:center;white-space:nowrap!important;word-break:keep-all;background:#e91e63;color:#fff;border-radius:999px;padding:8px 10px;font-size:13px;font-weight:700;line-height:1.2}'
-+'.work-card .play,.work-card .play-icon,.work-card .play-btn,.work-card .video-play{display:none!important}'
-+'.fix-article img{max-width:100%;height:auto;display:block}.fix-article video{max-width:100%;width:100%;background:#000}'
-+'.fix-article .buy-btn{display:inline-block;white-space:nowrap;background:#e91e63;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700;margin:12px 0}';
-document.head.appendChild(style);
+style.textContent='html,body{visibility:visible!important;opacity:1!important;scroll-behavior:auto!important}'
++'main{visibility:hidden!important}'
++'html.fx-ready main{visibility:visible!important}'
++'*{animation:none!important;transition:none!important}'
++'.fx-wrap{max-width:920px;margin:0 auto;padding:16px 12px 40px;box-sizing:border-box}'
++'.fx-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}'
++'.fx-card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.12);display:flex;flex-direction:column}'
++'.fx-card a{color:inherit;text-decoration:none}'
++'.fx-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#eee}'
++'.fx-title{font-size:14px;line-height:1.4;margin:8px 10px 4px;text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:39px;font-weight:700}'
++'.fx-creator{font-size:12px;color:#888;margin:0 10px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}'
++'.fx-pr{display:block;margin:auto 10px 10px;background:#e91e63;color:#fff!important;text-align:center;padding:9px 6px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}'
++'.fx-head{text-align:center;margin:8px 0 18px}.fx-avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;aspect-ratio:1/1;background:#eee}'
++'.fx-count{color:#666}.fx-bio{white-space:pre-wrap;text-align:left;max-width:640px;margin:10px auto;line-height:1.7}'
++'.fx-single{max-width:760px;margin:0 auto}.fx-single h1{font-size:20px;line-height:1.5;text-align:left}'
++'.fx-single img,.fx-single video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000;border-radius:8px}'
++'.fx-desc{white-space:pre-wrap;line-height:1.8;text-align:left;margin:16px 0}'
++'.fx-back{display:inline-block;margin:4px 0 14px;color:#e91e63;font-weight:700;text-decoration:none}'
++'.fx-buy{display:block;background:#e91e63;color:#fff;text-align:center;padding:14px;border-radius:999px;font-weight:700;text-decoration:none;margin:18px 0}'
++'.fx-creators{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}'
++'@media(min-width:700px){.fx-creators{grid-template-columns:repeat(4,1fr)}}'
++'.fx-ccard{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.12);text-align:center;padding-bottom:12px}'
++'.fx-ccard a{color:inherit;text-decoration:none}.fx-ccard img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#eee}'
++'.fx-ccard .fx-cname{font-weight:700;margin:10px 6px 4px;font-size:14px}.fx-ccard .fx-ccount{color:#888;font-size:12px}';
+(document.head||document.documentElement).appendChild(style);
+realTimeout(function(){document.documentElement.classList.add('fx-ready');},2500);
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function norm(w,id,i){if(!w)return null;var o={title:w.title||w.name||w.t||'',desc:w.description||w.desc||w.intro||w.text||w.d||'',image:w.image||w.img||w.thumbnail||w.thumb||'',video:w.video||w.sample||w.movie||w.v||'',link:w.link||w.affiliate||w.url||w.href||w.u||''};
+function str(){for(var i=0;i<arguments.length;i++){var v=arguments[i];if(typeof v==='string'&&v.trim())return v.trim();}return '';}
+function norm(w,id,i){
+ if(!w||typeof w!=='object')return null;
+ var o={id:id,index:i,title:str(w.title,w.name,w.t),desc:str(w.description,w.desc,w.intro,w.text,w.body,w.caption,w.summary,w.d),image:str(w.image,w.img,w.thumbnail,w.thumb,w.poster,w.photo),video:str(w.video,w.sample,w.movie,w.preview,w.sampleUrl,w.videoUrl,w.v),link:str(w.link,w.affiliate,w.url,w.href,w.pr,w.productUrl,w.u)};
  if(id==='f'&&/Gカップスレンダー/.test(o.title))o.image='kaito-work1.jpg';
  if(id==='f'&&/Gカップ金髪/.test(o.title))o.image='kaito-work2.jpg';
  if(!o.image&&id==='g')o.image='ibu-work'+(i+1)+'.jpg';
- if(!o.image&&o.video)o.image=o.video.replace(/sample/i,'work').replace(/\.mp4$/i,'.jpg');
- return o;}
+ if(!o.image&&o.video)o.image=o.video.replace(/\.mp4(\?.*)?$/,'.jpg');
+ return o.title?o:null;
+}
 var DATA=null;
-function harvest(id){
- var out=[];
- document.querySelectorAll('article').forEach(function(a){var h=a.querySelector('h2,h3');if(!h)return;var img=a.querySelector('img');var v=a.querySelector('video');var link='';a.querySelectorAll('a').forEach(function(x){if(/PR|本編|詳細|見る/.test(x.textContent)&&x.href)link=x.href;});
-  var desc='';a.querySelectorAll('p').forEach(function(p){if(p.textContent.trim().length>desc.length&&!/作品数/.test(p.textContent))desc=p.textContent.trim();});
-  out.push(norm({title:h.textContent.trim(),description:desc,image:img?img.getAttribute('src'):'',video:v?(v.getAttribute('src')||''):'',link:link},id,out.length));});
- return out;}
-function getData(){
- var src=null;try{src=(typeof creators!=='undefined')?creators:null;}catch(e){}
+function mergeWork(list,w){
+ if(!w)return;
+ var found=null;
+ for(var i=0;i<list.length;i++){if(list[i].title===w.title){found=list[i];break;}}
+ if(!found){list.push(w);return;}
+ if(w.desc.length>found.desc.length)found.desc=w.desc;
+ if(!found.image&&w.image)found.image=w.image;
+ if(!found.video&&w.video)found.video=w.video;
+ if(!found.link&&w.link)found.link=w.link;
+}
+function collect(){
+ if(DATA)return DATA;
+ var src=null;
+ try{src=(typeof creators!=='undefined')?creators:null;}catch(e){}
  if(!src&&window.creators)src=window.creators;
  var d={};
- if(src){Object.keys(COUNTS).forEach(function(id){var c=src[id];if(c)d[id]={name:c.name||c.n||'',works:(c.works||c.w||c.items||[]).map(function(w,i){return norm(w,id,i);})};});}
- Object.keys(COUNTS).forEach(function(id){if(!d[id])d[id]={name:'',works:[]};});
- if(pageId&&d[pageId].works.length<COUNTS[pageId]){harvest(pageId).forEach(function(w){if(w.title&&!d[pageId].works.some(function(x){return x.title===w.title;}))d[pageId].works.push(w);});}
- Object.keys(COUNTS).forEach(function(id){d[id].works=d[id].works.filter(function(w){return w&&w.title;}).slice(0,COUNTS[id]);});
- DATA=d;return d;}
-function nameOf(id){var d=DATA||getData();if(d[id]&&d[id].name)return d[id].name;return {a:'【獣会】素人『アオハル』ガチ堕ちch',b:'宮田富本',c:'朝日屋あさひ',f:'Kaito【美女と巨乳】',g:'いぶ'}[id]||'';}
-function workOf(id,i){var d=DATA||getData();return d[id]?d[id].works[i]:null;}
-function findByTitle(t){var d=DATA||getData();for(var id in d){for(var i=0;i<d[id].works.length;i++){if(d[id].works[i].title===t)return{id:id,index:i,work:d[id].works[i]};}}return null;}
-var KEYS=['fansAgeConfirmed','ageConfirmed','fans_age_confirmed','age_confirmed'];
-function confirmed(){try{return KEYS.some(function(k){return sessionStorage.getItem(k)==='1'||sessionStorage.getItem(k)==='true';});}catch(e){return false;}}
-function hideGates(){document.querySelectorAll('.age-gate,#ageGate,#age-gate').forEach(function(g){g.hidden=true;g.style.setProperty('display','none','important');});}
-function ensureGate(){
- if(confirmed()){hideGates();return;}
- var g=document.querySelector('.age-gate,#ageGate,#age-gate');
- if(!g){g=document.createElement('div');g.className='age-gate';g.id='ageGate';
-  g.innerHTML='<div style="background:#fff;color:#111;max-width:420px;margin:auto;padding:28px;border-radius:16px;text-align:center"><h2>年齢確認</h2><p>このサイトは18歳以上の方を対象としています。</p><p>あなたは18歳以上ですか？</p><button type="button" style="background:#e91e63;color:#fff;border:0;border-radius:999px;padding:12px 28px;font-weight:700;cursor:pointer">18歳以上です</button><p><a href="https://www.google.com/">いいえ、退出する</a></p></div>';
-  g.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.85);padding:20px';
-  document.body.appendChild(g);}
- else{g.hidden=false;g.style.removeProperty('display');}}
-document.addEventListener('click',function(e){
- var t=e.target.closest?e.target.closest('button,a'):null;
- if(t&&/18歳以上です/.test(t.textContent)){try{KEYS.forEach(function(k){sessionStorage.setItem(k,'1');});}catch(err){}hideGates();}
-},true);
-function cardHTML(id,w){return '<img src="'+esc(w.image)+'" alt="'+esc(w.title)+'" loading="lazy"><h3>'+esc(w.title)+'</h3><p class="creator-name">'+esc(nameOf(id))+'</p><span class="btn">PR</span>';}
-function normalizeCards(){
- var seen={};
- document.querySelectorAll('.work-card').forEach(function(card){
-  var m=(card.getAttribute('href')||'').match(/work-([a-g])-(\d+)/);
-  var id=m?m[1]:null,idx=m?parseInt(m[2],10):-1;
-  if(!m){var h=card.querySelector('h3');var f=h?findByTitle(h.textContent.trim()):null;if(f){id=f.id;idx=f.index;card.setAttribute('href','#work-'+id+'-'+idx);}}
-  if(id&&seen[id+'-'+idx]){card.remove();return;}
-  if(id)seen[id+'-'+idx]=1;
-  var w=id?workOf(id,idx):null;
-  if(w)card.innerHTML=cardHTML(id,w);
-  else card.querySelectorAll('.play,.play-icon,.play-btn').forEach(function(x){x.remove();});
- });}
-function fixCounts(singleId){
- var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
- nodes.forEach(function(n){
-  var t=n.nodeValue;if(!t||!/[0-9]/.test(t))return;
-  var el=n.parentElement;if(!el||el.closest('.age-gate'))return;
-  var cid=pageId||singleId;
-  if(isCreators){var card=el.closest('a');if(card){var mm=(card.getAttribute('href')||'').match(/creator-([a-g])/);if(mm)cid=mm[1];}}
-  var nt=t;
-  if(isTop&&!singleId)nt=nt.replace(/全\s*\d+\s*件/g,'全41件');
-  if(cid&&COUNTS[cid]){
-   nt=nt.replace(/全\s*\d+\s*作品/g,'全'+COUNTS[cid]+'作品');
-   if(pageId)nt=nt.replace(/全\s*\d+\s*件/g,'全'+COUNTS[cid]+'作品');
-   nt=nt.replace(/(作品数[：:\s]*)\d+(?:件\d*)+/g,'$1'+COUNTS[cid]+'件');
-   nt=nt.replace(/(作品数[：:\s]*)\d+(?![0-9件])/g,'$1'+COUNTS[cid]+'件');
-   if(isCreators)nt=nt.replace(/\d+\s*作品/g,COUNTS[cid]+'作品');
-  }
-  if(nt!==t)n.nodeValue=nt;
- });}
-function fixArticles(){
- var seen={};
- document.querySelectorAll('article').forEach(function(a){
-  var h=a.querySelector('h2,h3');if(!h)return;var title=h.textContent.trim();
-  if(seen[title]){a.remove();return;}seen[title]=1;
-  var f=findByTitle(title);var w=f?f.work:null;
+ Object.keys(COUNTS).forEach(function(id){
+  var c=(src&&src[id])||{};
+  var works=[];
+  var arr=Array.isArray(c)?c:(c.works||c.items||c.list||[]);
+  if(Array.isArray(arr))arr.forEach(function(w,i){mergeWork(works,norm(w,id,i));});
+  d[id]={id:id,name:str(c.name,c.creator,c.title)||NAMES[id],photo:str(c.image,c.img,c.avatar,c.photo,c.icon,c.profileImage),bio:str(c.bio,c.profile,c.description,c.desc,c.intro),works:works};
+ });
+ document.querySelectorAll('a[href*="#work-"]').forEach(function(a){
+  var m=(a.getAttribute('href')||'').match(/work-([a-g])-(\d+)/);if(!m)return;
   var img=a.querySelector('img');
-  if(w&&w.image){if(!img){img=document.createElement('img');h.after(img);}if(img.getAttribute('src')!==w.image)img.src=w.image;img.alt=title;}
-  if(w&&w.desc&&a.textContent.indexOf(w.desc.slice(0,20))<0){var p=document.createElement('p');p.textContent=w.desc;(img||h).after(p);}
-  if(w&&w.link&&!a.querySelector('a.buy-btn')){var has=false;a.querySelectorAll('a').forEach(function(x){if(x.href===w.link)has=true;});
-   if(!has){var link=document.createElement('a');link.className='buy-btn';link.href=w.link;link.target='_blank';link.rel='noopener sponsored';link.textContent='本編をPRで見る';a.appendChild(link);}}
-  var v=a.querySelector('video');
-  if(v){var poster=(img&&img.getAttribute('src'))||(w&&w.image)||'';if(poster)v.setAttribute('poster',poster);v.setAttribute('preload','metadata');if(w&&w.video&&!v.getAttribute('src'))v.setAttribute('src',w.video);}
+  var title=img?str(img.getAttribute('alt')):'';
+  if(!title){var h=a.querySelector('h1,h2,h3,.title,[class*=title]');title=h?h.textContent.trim():'';}
+  var link='';
+  Object.keys(a.dataset||{}).forEach(function(k){if(/^https?:/.test(a.dataset[k]))link=a.dataset[k];});
+  a.querySelectorAll('[data-link],[data-url],[data-href]').forEach(function(x){link=link||x.getAttribute('data-link')||x.getAttribute('data-url')||x.getAttribute('data-href')||'';});
+  mergeWork(d[m[1]].works,norm({title:title,image:img?(img.getAttribute('src')||''):'' ,link:link},m[1],+m[2]));
  });
- document.querySelectorAll('video').forEach(function(v){
-  if(v.getAttribute('poster'))return;
-  var box=v.closest('article,section,div');var img=box?box.querySelector('img'):null;
-  var src=v.getAttribute('src')||'';var d=DATA||getData();var poster=img?img.getAttribute('src'):'';
-  if(!poster){for(var id in d){d[id].works.forEach(function(w){if(w.video&&src.indexOf(w.video.split('/').pop())>=0)poster=w.image;});}}
-  if(poster)v.setAttribute('poster',poster);v.setAttribute('preload','metadata');});}
-function articleHTML(w){
- return '<article class="fix-article"><h3>'+esc(w.title)+'</h3>'
- +(w.image?'<img src="'+esc(w.image)+'" alt="'+esc(w.title)+'">':'')
- +(w.desc?'<p>'+esc(w.desc)+'</p>':'')
- +(w.video?'<video controls preload="metadata" poster="'+esc(w.image)+'" src="'+esc(w.video)+'"></video>':'')
- +(w.link?'<p><a class="buy-btn" href="'+esc(w.link)+'" target="_blank" rel="noopener sponsored">本編をPRで見る</a></p>':'')
- +'</article>';}
-function container(){return document.querySelector('main')||document.querySelector('#detail,#detailView,#creatorDetail')||document.body;}
-function showEl(el){el.hidden=false;el.style.setProperty('display','block','important');}
-function hideHome(){document.querySelectorAll('#home,#homeView,.home-view').forEach(function(x){x.hidden=true;x.style.setProperty('display','none','important');});}
-function renderCreator(id){
- var d=DATA||getData();var works=d[id].works;
- if(!works.length)return;
- var existing=document.querySelectorAll('article').length;
- var cards=document.querySelectorAll('.work-card').length;
- if(existing>=COUNTS[id]&&!document.querySelector('.fix-works'))return;
- hideHome();
- var c=container();showEl(c);
- var html='<h2>'+esc(nameOf(id))+' の作品一覧（全'+COUNTS[id]+'作品）</h2><p>作品数：'+COUNTS[id]+'件</p>'
-  +works.map(articleHTML).join('');
- var old=c.querySelector('.fix-works');
- if(old){old.innerHTML=html;showEl(old);}
- else{
-  var wrap=document.createElement('section');wrap.className='fix-works';wrap.innerHTML=html;
-  if(cards>0)c.insertBefore(wrap,c.firstChild);else c.appendChild(wrap);}
- c.querySelectorAll('.work-card').forEach(function(card){card.remove();});
- c.querySelectorAll('h1,h2,h3,p').forEach(function(el){if(!el.closest('.fix-works')&&/全\s*\d+\s*(件|作品)/.test(el.textContent))el.hidden=true;});
-}
-function renderSingle(id,idx){
- var w=workOf(id,idx);if(!w)return false;
- hideHome();
- var c=container();showEl(c);
- var html='<section class="fix-works fix-single"><p><a href="/creator-'+id+'">'+esc(nameOf(id))+' の作品一覧へ戻る</a></p>'
-  +'<h2>'+esc(nameOf(id))+' の作品詳細</h2>'+articleHTML(w)+'</section>';
- var old=c.querySelector('.fix-works');
- if(old)old.outerHTML=html;else c.innerHTML=html;
- window.scrollTo(0,0);return true;}
-document.addEventListener('click',function(e){
- var a=e.target.closest?e.target.closest('a.work-card'):null;if(!a)return;
- var m=(a.getAttribute('href')||'').match(/work-([a-g])-(\d+)/);if(!m)return;
- e.preventDefault();e.stopPropagation();
- history.pushState(null,'','#work-'+m[1]+'-'+m[2]);
- getData();renderSingle(m[1],parseInt(m[2],10));fixCounts(m[1]);
-},true);
-function shuffleTop(){
- if(!isTop)return;
- var cards=Array.prototype.slice.call(document.querySelectorAll('.work-card'));
- if(cards.length<2)return;
- var parent=cards[0].parentElement;
- cards=cards.filter(function(c){return c.parentElement===parent;});
- var asahi=cards.filter(function(c){return /朝日屋あさひ/.test(c.textContent);});
- var rest=cards.filter(function(c){return asahi.indexOf(c)<0;});
- for(var i=rest.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=rest[i];rest[i]=rest[j];rest[j]=tmp;}
- rest.concat(asahi).forEach(function(c){parent.appendChild(c);});}
-var routed=false;
-function route(final){
- getData();
- var m=location.hash.match(/work-([a-g])-(\d+)/);
- if(m){renderSingle(m[1],parseInt(m[2],10));fixCounts(m[1]);ensureGate();return;}
- if(pageId)renderCreator(pageId);
- normalizeCards();fixArticles();fixCounts(null);
- if(final&&isTop&&!routed){shuffleTop();routed=true;}
- ensureGate();}
-function pass(){try{route(false);}catch(e){}}
-[400,1000,1600].forEach(function(t){setTimeout(pass,t);});
-setTimeout(function(){
- for(var i=1;i<20000;i++){clearInterval(i);clearTimeout(i);}
- try{route(true);}catch(e){}
- setInterval(function(){try{normalizeCards();fixArticles();var mm=location.hash.match(/work-([a-g])/);fixCounts(mm?mm[1]:null);ensureGate();}catch(e){}},1000);
-},2000);
-window.addEventListener('hashchange',function(){try{route(false);}catch(e){}});
-ensureGate();
-})();
-(function(){
-var COUNTS={a:12,b:3,c:1,d:1,e:1,f:15,g:8};
-var m=location.pathname.match(/creator-([a-g])(?:\.html)?\/?$/);if(!m)return;var id=m[1];
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function works(){try{var c=creators[id];return (c.works||c.w||[]).map(function(w,i){return{title:w.title||w.t||'',desc:w.description||w.desc||w.d||'',image:w.image||w.img||(id==='g'?'ibu-work'+(i+1)+'.jpg':''),video:w.video||w.v||'',link:w.link||w.u||w.url||''};}).filter(function(w){return w.title;}).slice(0,COUNTS[id]);}catch(e){return[];}}
-function name(){try{return creators[id].name||creators[id].n||'';}catch(e){return'';}}
-var busy=false;
-function fix(){
- if(busy)return;
- var hash=location.hash.match(/work-([a-g])-(\d+)/);
- var ws=works();if(!ws.length)return;
- var main=document.querySelector('main')||document.body;
- if(hash){
-  var w=ws[parseInt(hash[2],10)];if(!w||hash[1]!==id&&false)return;
-  var all=null;try{var c2=creators[hash[1]];all=(c2.works||c2.w||[])[parseInt(hash[2],10)];}catch(e){}
-  if(all)w={title:all.title||all.t||'',desc:all.description||all.desc||all.d||'',image:all.image||all.img||'',video:all.video||all.v||'',link:all.link||all.u||all.url||''};
-  if(document.querySelector('.fix-single')&&document.body.textContent.indexOf(w.desc.slice(0,20))>=0)return;
-  busy=true;
-  main.innerHTML='<section class="fix-works fix-single"><p><a href="/creator-'+hash[1]+'">作品一覧へ戻る</a></p><h2>作品詳細</h2><article class="fix-article"><h3>'+esc(w.title)+'</h3>'+(w.image?'<img src="'+esc(w.image)+'" alt="'+esc(w.title)+'">':'')+(w.desc?'<p>'+esc(w.desc)+'</p>':'')+(w.video?'<video controls preload="metadata" poster="'+esc(w.image)+'" src="'+esc(w.video)+'"></video>':'')+(w.link?'<p><a class="buy-btn" href="'+esc(w.link)+'" target="_blank" rel="noopener sponsored">本編をPRで見る</a></p>':'')+'</article></section>';
-  main.style.setProperty('display','block','important');busy=false;return;}
- var visibleCards=Array.prototype.filter.call(document.querySelectorAll('.work-card'),function(c){return c.offsetParent!==null;});
- var visibleArts=Array.prototype.filter.call(document.querySelectorAll('article'),function(a){return a.offsetParent!==null;});
- if(!visibleCards.length&&visibleArts.length>=COUNTS[id])return;
- if(document.querySelector('.fix-works')&&!visibleCards.length)return;
- busy=true;
- var html='<section class="fix-works"><h2>'+esc(name())+' の作品一覧（全'+COUNTS[id]+'作品）</h2><p>作品数：'+COUNTS[id]+'件</p>'+ws.map(function(w){return '<article class="fix-article"><h3>'+esc(w.title)+'</h3>'+(w.image?'<img src="'+esc(w.image)+'" alt="'+esc(w.title)+'">':'')+(w.desc?'<p>'+esc(w.desc)+'</p>':'')+(w.video?'<video controls preload="metadata" poster="'+esc(w.image)+'" src="'+esc(w.video)+'"></video>':'')+(w.link?'<p><a class="buy-btn" href="'+esc(w.link)+'" target="_blank" rel="noopener sponsored">本編をPRで見る</a></p>':'')+'</article>';}).join('')+'</section>';
- var old=main.querySelector('.fix-works');
- if(old)old.outerHTML=html;else main.insertAdjacentHTML('afterbegin',html);
- main.querySelectorAll('.work-card').forEach(function(c){c.remove();});
- main.querySelectorAll('h1,h2,h3,p').forEach(function(el){if(!el.closest('.fix-works')&&/全\s*\d+\s*(件|作品)/.test(el.textContent))el.hidden=true;});
- main.style.setProperty('display','block','important');
- busy=false;}
-[300,900,1700,2600,4000].forEach(function(t){setTimeout(function(){try{fix();}catch(e){}},t);});
-new MutationObserver(function(){setTimeout(function(){try{fix();}catch(e){}},50);}).observe(document.body,{childList:true,subtree:true});
-})();
-(function(){
-var m=location.pathname.match(/creator-([a-g])(?:\.html)?\/?$/);if(!m)return;var id=m[1];
-var COUNTS={a:12,b:3,c:1,d:1,e:1,f:15,g:8};
-function fix(){
- if(location.hash.match(/work-[a-g]-\d+/))return;
- var detail=document.getElementById('detail');
- var home=document.getElementById('home');
- var visibleCards=Array.prototype.filter.call(document.querySelectorAll('.work-card'),function(c){return c.offsetParent!==null;});
- if(!visibleCards.length)return;
- try{if(typeof showCreator==='function')showCreator(id);}catch(e){}
- try{if(typeof show==='function')show(id);}catch(e){}
- detail=document.getElementById('detail');home=document.getElementById('home');
- if(detail&&detail.textContent.trim().length>20){
-  if(home){home.hidden=true;home.style.setProperty('display','none','important');}
-  detail.hidden=false;detail.style.setProperty('display','block','important');
-  detail.querySelectorAll('video').forEach(function(v){var box=v.closest('.work,article,div');var img=box?box.querySelector('img'):null;if(img&&!v.getAttribute('poster'))v.setAttribute('poster',img.getAttribute('src'));});
-  var walker=document.createTreeWalker(detail,NodeFilter.SHOW_TEXT);var n;
-  while(n=walker.nextNode()){n.nodeValue=n.nodeValue.replace(/全\s*\d+\s*(件|作品)/g,'全'+COUNTS[id]+'作品').replace(/(作品数[：:\s]*)\d+(?:件\d*)+/g,'$1'+COUNTS[id]+'件');}
- }
-}
-[350,950,1750,2700,4200,6000].forEach(function(t){setTimeout(function(){try{fix();}catch(e){}},t);});
-new MutationObserver(function(){setTimeout(function(){try{fix();}catch(e){}},80);}).observe(document.body,{childList:true,subtree:true});
-})();
-(function(){
-var m=location.pathname.match(/creator-([a-g])(?:\.html)?\/?$/);if(!m)return;var id=m[1];
-var COUNTS={a:12,b:3,c:1,d:1,e:1,f:15,g:8};
-var NAMES={a:'【獣会】素人『アオハル』ガチ堕ちch',b:'宮田富本',c:'朝日屋あさひ',f:'Kaito【美女と巨乳】',g:'いぶ'};
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-var saved={};
-function harvest(){
- document.querySelectorAll('.work-card').forEach(function(c){var mm=(c.getAttribute('href')||'').match(/work-([a-g])-(\d+)/);if(!mm||mm[1]!==id)return;var img=c.querySelector('img');var h=c.querySelector('h3');var title=h?h.textContent.trim():(img?img.alt:'');if(title)saved[mm[2]]={title:title,image:img?img.getAttribute('src'):''};});
- document.querySelectorAll('#detail .work,#detail article,.work').forEach(function(a){var h=a.querySelector('h2,h3');if(!h)return;var title=h.textContent.trim();Object.keys(saved).forEach(function(k){if(saved[k].title===title){var img=a.querySelector('img');var v=a.querySelector('video');var desc='';a.querySelectorAll('p').forEach(function(p){if(p.textContent.trim().length>desc.length)desc=p.textContent.trim();});var link='';a.querySelectorAll('a').forEach(function(x){if(/PR|本編/.test(x.textContent))link=x.href;});saved[k].desc=desc;saved[k].video=v?(v.getAttribute('src')||''):'';saved[k].link=link;if(img)saved[k].image=img.getAttribute('src');}});});
- try{var c=creators[id];(c.works||c.w||[]).forEach(function(w,i){saved[i]={title:w.title||w.t||'',desc:w.description||w.desc||w.d||'',image:w.image||w.img||'',video:w.video||w.v||'',link:w.link||w.affiliate||w.u||w.url||''};});}catch(e){}
-}
-function article(w){return '<article class="fix-article"><h3>'+esc(w.title)+'</h3>'+(w.image?'<img src="'+esc(w.image)+'" alt="'+esc(w.title)+'">':'')+(w.desc?'<p>'+esc(w.desc)+'</p>':'')+(w.video?'<video controls preload="metadata" poster="'+esc(w.image)+'" src="'+esc(w.video)+'"></video>':'')+(w.link?'<p><a class="buy-btn" href="'+esc(w.link)+'" target="_blank" rel="noopener sponsored">本編をPRで見る</a></p>':'')+'</article>';}
-function fix(){
- harvest();
- var keys=Object.keys(saved).sort(function(a,b){return a-b;});
- if(keys.length<COUNTS[id])return;
- var main=document.querySelector('main')||document.body;
- var hash=location.hash.match(/work-([a-g])-(\d+)/);
- if(hash&&hash[1]===id){
-  var w=saved[hash[2]];if(!w)return;
-  if(main.querySelector('.fix-single')&&main.textContent.indexOf(w.title)>=0&&(!w.desc||main.textContent.indexOf(w.desc.slice(0,20))>=0))return;
-  main.innerHTML='<section class="fix-works fix-single"><p><a href="/creator-'+id+'">'+esc(NAMES[id]||'')+' の作品一覧へ戻る</a></p><h2>'+esc(NAMES[id]||'')+' の作品詳細</h2>'+article(w)+'</section>';
-  main.style.setProperty('display','block','important');return;}
- if(hash)return;
- var visibleCards=Array.prototype.filter.call(document.querySelectorAll('.work-card'),function(c){return c.offsetParent!==null;});
- var other=visibleCards.some(function(c){var mm=(c.getAttribute('href')||'').match(/work-([a-g])-/);return mm&&mm[1]!==id;});
- var visibleArts=Array.prototype.filter.call(document.querySelectorAll('article'),function(a){return a.offsetParent!==null;});
- if(!other&&visibleArts.length>=COUNTS[id])return;
- if(!other&&main.querySelector('.fix-works'))return;
- main.innerHTML='<section class="fix-works"><h2>'+esc(NAMES[id]||'')+' の作品一覧（全'+COUNTS[id]+'作品）</h2><p>作品数：'+COUNTS[id]+'件</p>'+keys.slice(0,COUNTS[id]).map(function(k){return article(saved[k]);}).join('')+'</section>';
- main.style.setProperty('display','block','important');
-}
-[400,1000,1800,2800,4500,6500].forEach(function(t){setTimeout(function(){try{fix();}catch(e){}},t);});
-new MutationObserver(function(){setTimeout(function(){try{fix();}catch(e){}},60);}).observe(document.body,{childList:true,subtree:true});
-})();
-(function(){
-var m=location.pathname.match(/creator-([a-g])(?:\.html)?\/?$/);if(!m)return;var id=m[1];
-function fix(){
- if(location.hash.match(/work-[a-g]-\d+/))return;
- var cards=Array.prototype.slice.call(document.querySelectorAll('.work-card'));
- var other=cards.filter(function(c){var mm=(c.getAttribute('href')||'').match(/work-([a-g])-/);return mm&&mm[1]!==id&&c.offsetParent!==null;});
- if(!other.length)return;
- var fw=document.querySelector('.fix-works');
- if(fw){var main=document.querySelector('main');if(main&&fw.parentElement!==main)main.insertBefore(fw,main.firstChild);fw.style.setProperty('display','block','important');}
- other.forEach(function(c){c.remove();});
- document.querySelectorAll('.work-card').forEach(function(c){var mm=(c.getAttribute('href')||'').match(/work-([a-g])-/);if(mm&&mm[1]!==id)c.remove();});
- var home=document.getElementById('home');if(home&&fw){home.hidden=true;home.style.setProperty('display','none','important');}
-}
-[500,1100,1900,3000,5000,7500].forEach(function(t){setTimeout(function(){try{fix();}catch(e){}},t);});
-new MutationObserver(function(){setTimeout(function(){try{fix();}catch(e){}},70);}).observe(document.body,{childList:true,subtree:true});
-})();
-(function(){
-var NAMES={a:'【獣会】素人『アオハル』ガチ堕ちch',b:'宮田富本',c:'朝日屋あさひ',f:'Kaito【美女と巨乳】',g:'いぶ'};
-function fix(){
- document.querySelectorAll('.work-card').forEach(function(c){
-  var mm=(c.getAttribute('href')||'').match(/work-([a-g])-/);var id=mm?mm[1]:(location.pathname.match(/creator-([a-g])/)||[])[1];
-  c.querySelectorAll('*').forEach(function(x){if(/^[▶►\s]+$/.test(x.textContent)&&!x.querySelector('img'))x.remove();});
-  var img=c.querySelector('img');var h=c.querySelector('h3');if(!img||!h)return;
-  if(img.alt&&h.textContent.trim()!==img.alt&&id==='f')h.textContent=img.alt;
-  var name=c.querySelector('.creator-name');
-  if(!name){name=document.createElement('p');name.className='creator-name';name.textContent=NAMES[id]||'';c.appendChild(name);}
-  else if(!name.textContent.trim())name.textContent=NAMES[id]||'';
-  var btn=c.querySelector('.btn');
-  if(!btn){btn=document.createElement('span');btn.className='btn';btn.textContent='PR';c.appendChild(btn);}
-  btn.textContent='PR';
- });
- document.querySelectorAll('video').forEach(function(v){if(v.getAttribute('poster'))return;var box=v.closest('article,.work,section,div');var img=box?box.querySelector('img'):null;if(img)v.setAttribute('poster',img.getAttribute('src'));});
-}
-[600,1200,2000,3200,5200,8000].forEach(function(t){setTimeout(function(){try{fix();}catch(e){}},t);});
-new MutationObserver(function(){setTimeout(function(){try{fix();}catch(e){}},90);}).observe(document.body,{childList:true,subtree:true});
-})();
-(function(){
-if(!/creator-b(?:\.html)?\/?$/.test(location.pathname))return;
-var saved={};
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function harvest(){
- document.querySelectorAll('.work-card').forEach(function(c){
-  var name=c.querySelector('.creator-name');var img=c.querySelector('img');var h=c.querySelector('h3');
-  var title=h?h.textContent.trim():(img?img.alt:'');
-  if(name&&/宮田富本/.test(name.textContent)&&title)saved[title]={title:title,image:img?img.getAttribute('src'):'',href:c.getAttribute('href')||''};
- });
- try{creators.b.works.forEach(function(w){var t=w.title||w.t;if(t)saved[t]={title:t,desc:w.description||w.desc||w.d||'',image:w.image||w.img||'',video:w.video||w.v||'',link:w.link||w.affiliate||w.u||''};});}catch(e){}
-}
-function fix(){
- harvest();
- var list=Object.keys(saved).map(function(k){return saved[k];}).slice(0,3);
- if(list.length<3)return;
- var visible=Array.prototype.filter.call(document.querySelectorAll('.work-card,article'),function(x){return x.offsetParent!==null;});
- var hash=location.hash.match(/work-b-(\d+)/);
- var main=document.querySelector('main')||document.body;
- if(hash){
-  var w=list[parseInt(hash[1],10)]||list[0];
-  if(main.querySelector('.fix-single'))return;
-  main.innerHTML='<section class="fix-works fix-single"><p><a href="/creator-b">宮田富本 の作品一覧へ戻る</a></p><h2>宮田富本 の作品詳細</h2><article class="fix-article"><h3>'+esc(w.title)+'</h3>'+(w.image?'<img src="'+esc(w.image)+'" alt="'+esc(w.title)+'">':'')+(w.desc?'<p>'+esc(w.desc)+'</p>':'')+(w.video?'<video controls preload="metadata" poster="'+esc(w.image)+'" src="'+esc(w.video)+'"></video>':'')+(w.link?'<p><a class="buy-btn" href="'+esc(w.link)+'" target="_blank" rel="noopener sponsored">本編をPRで見る</a></p>':'')+'</article></section>';
-  main.style.setProperty('display','block','important');return;}
- if(visible.length>=3&&visible.length<=4)return;
- if(main.querySelector('.fix-works')&&visible.length>=3)return;
- main.innerHTML='<section class="fix-works"><h2>宮田富本 の作品一覧（全3作品）</h2><p>作品数：3件</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">'+list.map(function(w,i){return '<a class="work-card" href="#work-b-'+i+'"><img src="'+esc(w.image)+'" alt="'+esc(w.title)+'"><h3>'+esc(w.title)+'</h3><p class="creator-name">宮田富本</p><span class="btn">PR</span></a>';}).join('')+'</div></section>';
- main.style.setProperty('display','block','important');
- document.querySelectorAll('.work-card').forEach(function(c){if(!c.closest('.fix-works'))c.remove();});
-}
-[300,800,1500,2500,4000,6500,9000].forEach(function(t){setTimeout(function(){try{fix();}catch(e){}},t);});
-new MutationObserver(function(){setTimeout(function(){try{fix();}catch(e){}},60);}).observe(document.body,{childList:true,subtree:true});
-})();
-(function(){
-if(!/creator-b(?:\.html)?\/?$/.test(location.pathname))return;
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-var done=false;
-function render(list){
- if(done||list.length<3)return;done=true;
- var main=document.querySelector('main')||document.body;
- var hash=location.hash.match(/work-b-(\d+)/);
- if(hash){var w=list[parseInt(hash[1],10)]||list[0];
-  main.innerHTML='<section class="fix-works fix-single"><p><a href="/creator-b">宮田富本 の作品一覧へ戻る</a></p><h2>宮田富本 の作品詳細</h2><article class="fix-article"><h3>'+esc(w.title)+'</h3><img src="'+esc(w.image)+'" alt="'+esc(w.title)+'"></article></section>';}
- else{
-  main.innerHTML='<section class="fix-works"><h2>宮田富本 の作品一覧（全3作品）</h2><p>作品数：3件</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">'+list.slice(0,3).map(function(w,i){return '<a class="work-card" href="#work-b-'+i+'"><img src="'+esc(w.image)+'" alt="'+esc(w.title)+'"><h3>'+esc(w.title)+'</h3><p class="creator-name">宮田富本</p><span class="btn">PR</span></a>';}).join('')+'</div></section>';}
- main.style.setProperty('display','block','important');
- document.querySelectorAll('.work-card').forEach(function(c){if(!c.closest('.fix-works'))c.remove();});
-}
-function harvestDoc(doc){
- var out=[];var seen={};
- doc.querySelectorAll('.work-card').forEach(function(c){var name=c.querySelector('.creator-name');var img=c.querySelector('img');var h=c.querySelector('h3');var title=h?h.textContent.trim():(img?img.alt:'');
-  if(name&&/宮田富本/.test(name.textContent)&&title&&!seen[title]){seen[title]=1;out.push({title:title,image:img?img.getAttribute('src'):''});}});
- return out;}
-function start(){
- var local=harvestDoc(document);if(local.length>=3){render(local);return;}
- var f=document.createElement('iframe');f.src='/?from=creator-b';f.style.display='none';document.body.appendChild(f);
- var tries=0;var iv=setInterval(function(){tries++;try{var list=harvestDoc(f.contentDocument);if(list.length>=3){clearInterval(iv);render(list);f.remove();}}catch(e){}if(tries>20)clearInterval(iv);},500);}
-setTimeout(start,600);
-})();
-/* fx-freeze: settle once, then stop repeated DOM rewrites */
-;(function(){
-if(window.__fxFreeze)return;window.__fxFreeze=1;
-function sync(){
-  var fix=document.querySelector('.fix-article,.fix-works');
-  var ids=['home','detail','work','hero'];
-  if(fix){
-    ids.forEach(function(id){var el=document.getElementById(id);if(el&&!fix.contains(el))el.hidden=true;});
-    document.querySelectorAll('.hero').forEach(function(el){if(!fix.contains(el))el.hidden=true;});
-  }else{
-    var secs=ids.map(function(id){return document.getElementById(id);}).filter(Boolean);
-    var vis=secs.filter(function(el){return !el.hidden;});
-    if(vis.length>1){
-      var keep=null,p=location.pathname,h=location.hash;
-      var work=document.getElementById('work'),detail=document.getElementById('detail'),home=document.getElementById('home');
-      if(work&&!work.hidden&&/work/.test(h))keep=work;
-      else if(detail&&!detail.hidden&&(/creator-[a-g]/.test(p)||h))keep=detail;
-      else if(home&&!home.hidden)keep=home;
-      else keep=vis[vis.length-1];
-      secs.forEach(function(el){if(el!==keep)el.hidden=true;});
-    }
-  }
-  var seen={};
-  document.querySelectorAll('.count,h2').forEach(function(el){
-    var t=(el.textContent||'').trim();if(!t||!el.parentNode)return;
-    var k=el.tagName+'|'+t+'|'+(el.parentNode.id||el.parentNode.className||'');
-    if(seen[k]&&seen[k]!==el.parentNode){/* different parents: keep */}
-    else if(seen[k]){el.remove();}
-    else seen[k]=el.parentNode;
+ if(pageId){
+  var arts=document.querySelectorAll('main article,main .work,main .detail,#detail .work');
+  var seen=[];
+  arts.forEach(function(a){
+   if(seen.indexOf(a)>-1)return;seen.push(a);
+   var h=a.querySelector('h1,h2,h3');if(!h)return;
+   var title=h.textContent.trim();
+   if(!title||title===d[pageId].name||/作品一覧|クリエイター一覧/.test(title))return;
+   var img=a.querySelector('img');var v=a.querySelector('video');
+   var vsrc=v?(v.getAttribute('src')||(v.querySelector('source')?v.querySelector('source').getAttribute('src'):'')||''):'';
+   var desc='';a.querySelectorAll('p').forEach(function(p){var t=p.textContent.trim();if(t.length>desc.length&&!/作品数|全\d+作品/.test(t))desc=t;});
+   var link='';a.querySelectorAll('a[href^="http"]').forEach(function(x){if(x.hostname!==location.hostname&&/PR|本編|詳細|見る/.test(x.textContent))link=x.href;});
+   mergeWork(d[pageId].works,norm({title:title,description:desc,image:img?(img.getAttribute('src')||''):'',video:vsrc,link:link},pageId,d[pageId].works.length));
   });
+  if(!d[pageId].photo){var av=document.querySelector('main img');if(av)d[pageId].photo=av.getAttribute('src')||'';}
+ }
+ document.querySelectorAll('a[href*="creator-"]').forEach(function(a){
+  var m=(a.getAttribute('href')||'').match(/creator-([a-g])/);if(!m)return;
+  var img=a.querySelector('img');
+  if(img&&!d[m[1]].photo)d[m[1]].photo=img.getAttribute('src')||'';
+ });
+ Object.keys(COUNTS).forEach(function(id){d[id].works=d[id].works.slice(0,COUNTS[id]);d[id].works.forEach(function(w,i){w.index=i;w.id=id;});});
+ DATA=d;return d;
 }
-function freeze(){
-  var max=setTimeout(function(){},0);
-  for(var i=1;i<=max;i++){clearTimeout(i);clearInterval(i);}
-  (window.__fxObs||[]).forEach(function(o){try{o.disconnect();}catch(e){}});
-  sync();
-  document.documentElement.classList.remove('fx-loading');
-  document.addEventListener('click',function(){setTimeout(sync,0);setTimeout(sync,120);},true);
-  window.addEventListener('hashchange',function(){setTimeout(sync,0);setTimeout(sync,120);});
+function cardHTML(w,creatorName){
+ var href='/creator-'+w.id+'#work-'+w.id+'-'+w.index;
+ return '<article class="fx-card"><a class="fx-cardlink" href="'+href+'">'
+ +(w.image?'<img class="fx-thumb" src="'+esc(w.image)+'" alt="'+esc(w.title)+'" loading="lazy" decoding="async">':'<div class="fx-thumb"></div>')
+ +'<div class="fx-title">'+esc(w.title)+'</div><div class="fx-creator">'+esc(creatorName)+'</div></a>'
+ +(w.link?'<a class="fx-pr" href="'+esc(w.link)+'" target="_blank" rel="sponsored noopener">本編はこちら（PR）</a>':'<a class="fx-pr fx-cardlink" href="'+href+'">本編はこちら（PR）</a>')
+ +'</article>';
 }
-setTimeout(freeze,3300);
+function mainEl(){return document.querySelector('main');}
+function setMain(html){
+ var m=mainEl();if(!m)return false;
+ m.innerHTML='<div class="fx-wrap">'+html+'</div>';
+ document.documentElement.classList.add('fx-ready');
+ return true;
+}
+function renderTop(){
+ var d=collect();var all=[];
+ Object.keys(COUNTS).forEach(function(id){d[id].works.forEach(function(w){all.push({w:w,name:d[id].name});});});
+ var rest=all.filter(function(x){return x.w.id!=='c';});
+ var last=all.filter(function(x){return x.w.id==='c';});
+ for(var i=rest.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=rest[i];rest[i]=rest[j];rest[j]=t;}
+ var list=rest.concat(last);
+ setMain('<div class="fx-head"><h1>作品一覧</h1><p class="fx-count">全'+list.length+'作品</p><p><a class="fx-back" href="/creators">クリエイター一覧</a></p></div><div class="fx-grid">'+list.map(function(x){return cardHTML(x.w,x.name);}).join('')+'</div>');
+}
+function renderCreators(){
+ var d=collect();
+ var html=Object.keys(COUNTS).map(function(id){var c=d[id];
+  return '<div class="fx-ccard"><a href="/creator-'+id+'">'+(c.photo?'<img src="'+esc(c.photo)+'" alt="'+esc(c.name)+'" loading="lazy" decoding="async">':'<div class="fx-thumb"></div>')+'<div class="fx-cname">'+esc(c.name)+'</div><div class="fx-ccount">'+COUNTS[id]+'本</div></a></div>';
+ }).join('');
+ setMain('<div class="fx-head"><h1>クリエイター一覧</h1></div><div class="fx-creators">'+html+'</div>');
+}
+function renderCreator(){
+ var d=collect();var c=d[pageId];
+ var m=location.hash.match(/work-([a-g])-(\d+)/);
+ if(m&&m[1]===pageId&&c.works[+m[2]]){
+  var w=c.works[+m[2]];
+  setMain('<div class="fx-single"><a class="fx-back" href="/creator-'+pageId+'">← 作品一覧へ戻る</a>'
+  +'<h1>'+esc(w.title)+'</h1>'
+  +(w.image?'<img src="'+esc(w.image)+'" alt="'+esc(w.title)+'">':'')
+  +(w.desc?'<div class="fx-desc">'+esc(w.desc)+'</div>':'')
+  +(w.video?'<video controls preload="metadata" playsinline poster="'+esc(w.image)+'" src="'+esc(w.video)+'"></video>':'')
+  +(w.link?'<a class="fx-buy" href="'+esc(w.link)+'" target="_blank" rel="sponsored noopener">本編はこちら（PR）</a>':'')
+  +'</div>');
+  return;
+ }
+ setMain('<div class="fx-head">'+(c.photo?'<img class="fx-avatar" src="'+esc(c.photo)+'" alt="'+esc(c.name)+'">':'')+'<h1>'+esc(c.name)+'</h1><p class="fx-count">全'+c.works.length+'作品</p>'
+ +(c.bio?'<div class="fx-bio">'+esc(c.bio)+'</div>':'')+'</div>'
+ +'<div class="fx-grid">'+c.works.map(function(w){return cardHTML(w,c.name);}).join('')+'</div>');
+}
+function render(){
+ try{
+  for(var i=1;i<10000;i++)realClearTimeout(i);
+  if(isTop)renderTop();else if(isCreators)renderCreators();else renderCreator();
+ }catch(e){document.documentElement.classList.add('fx-ready');}
+}
+document.addEventListener('click',function(e){
+ var a=e.target.closest?e.target.closest('a'):null;if(!a)return;
+ if(a.classList.contains('fx-back')&&pageId&&a.getAttribute('href')==='/creator-'+pageId){
+  e.preventDefault();e.stopImmediatePropagation();history.pushState(null,'','/creator-'+pageId);renderCreator();window.scrollTo(0,0);return;
+ }
+ if(pageId&&a.classList.contains('fx-cardlink')){
+  var href=a.getAttribute('href')||'';
+  if(href.indexOf('/creator-'+pageId+'#work-')===0){
+   e.preventDefault();e.stopImmediatePropagation();history.pushState(null,'',href);renderCreator();window.scrollTo(0,0);
+  }
+ }
+},true);
+window.addEventListener('hashchange',function(e){e.stopImmediatePropagation();if(pageId){renderCreator();window.scrollTo(0,0);}},true);
+window.addEventListener('popstate',function(e){e.stopImmediatePropagation();if(pageId){renderCreator();window.scrollTo(0,0);}},true);
+if(document.readyState==='loading'){
+ document.addEventListener('DOMContentLoaded',function(){realTimeout(render,0);});
+}else{realTimeout(render,0);}
 })();
-/* fx-reveal: remove the hide-until-settled style after freeze */
-;(function(){document.documentElement.classList.add('fx-loading');function r(){if(document.documentElement.classList.contains('fx-loading')){requestAnimationFrame(r);return;}var s=document.querySelector('style');if(s&&/visibility:hidden/.test(s.textContent))s.remove();}requestAnimationFrame(r);})();
-/* fx-reveal2: unconditional reveal */
-;(function(){var t0=performance.now();function r(){if(performance.now()-t0<3300){requestAnimationFrame(r);return;}document.querySelectorAll('style').forEach(function(s){if(/body\{visibility:hidden/.test(s.textContent))s.remove();});}requestAnimationFrame(r);})();
-/* fx-route: hash navigation re-renders once via reload */
-;(function(){var t0=performance.now();window.addEventListener('hashchange',function(){if(performance.now()-t0>3600)location.reload();});})();
-;(function(){var t0=performance.now();window.addEventListener('hashchange',function(){if(performance.now()-t0>3460)location.reload();});})();;
-/* fx-card: creator work cards open single view */
-;(function(){document.addEventListener('click',function(e){var m=location.pathname.match(/creator-([a-g])/);if(!m)return;var a=e.target.closest&&e.target.closest('.fix-works article');if(!a||e.target.closest('a'))return;var list=[].slice.call(document.querySelectorAll('.fix-works article'));var i=list.indexOf(a);if(i>=0)location.hash='work-'+m[1]+'-'+i;});})();
