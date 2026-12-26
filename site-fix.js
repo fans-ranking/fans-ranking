@@ -370,3 +370,45 @@ function start(){
  var tries=0;var iv=setInterval(function(){tries++;try{var list=harvestDoc(f.contentDocument);if(list.length>=3){clearInterval(iv);render(list);f.remove();}}catch(e){}if(tries>20)clearInterval(iv);},500);}
 setTimeout(start,600);
 })();
+/* fx-freeze: settle once, then stop repeated DOM rewrites */
+;(function(){
+if(window.__fxFreeze)return;window.__fxFreeze=1;
+function sync(){
+  var fix=document.querySelector('.fix-article,.fix-works');
+  var ids=['home','detail','work','hero'];
+  if(fix){
+    ids.forEach(function(id){var el=document.getElementById(id);if(el&&!fix.contains(el))el.hidden=true;});
+    document.querySelectorAll('.hero').forEach(function(el){if(!fix.contains(el))el.hidden=true;});
+  }else{
+    var secs=ids.map(function(id){return document.getElementById(id);}).filter(Boolean);
+    var vis=secs.filter(function(el){return !el.hidden;});
+    if(vis.length>1){
+      var keep=null,p=location.pathname,h=location.hash;
+      var work=document.getElementById('work'),detail=document.getElementById('detail'),home=document.getElementById('home');
+      if(work&&!work.hidden&&/work/.test(h))keep=work;
+      else if(detail&&!detail.hidden&&(/creator-[a-g]/.test(p)||h))keep=detail;
+      else if(home&&!home.hidden)keep=home;
+      else keep=vis[vis.length-1];
+      secs.forEach(function(el){if(el!==keep)el.hidden=true;});
+    }
+  }
+  var seen={};
+  document.querySelectorAll('.count,h2').forEach(function(el){
+    var t=(el.textContent||'').trim();if(!t||!el.parentNode)return;
+    var k=el.tagName+'|'+t+'|'+(el.parentNode.id||el.parentNode.className||'');
+    if(seen[k]&&seen[k]!==el.parentNode){/* different parents: keep */}
+    else if(seen[k]){el.remove();}
+    else seen[k]=el.parentNode;
+  });
+}
+function freeze(){
+  var max=setTimeout(function(){},0);
+  for(var i=1;i<=max;i++){clearTimeout(i);clearInterval(i);}
+  (window.__fxObs||[]).forEach(function(o){try{o.disconnect();}catch(e){}});
+  sync();
+  document.documentElement.classList.remove('fx-loading');
+  document.addEventListener('click',function(){setTimeout(sync,0);setTimeout(sync,120);},true);
+  window.addEventListener('hashchange',function(){setTimeout(sync,0);setTimeout(sync,120);});
+}
+setTimeout(freeze,2300);
+})();
