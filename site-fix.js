@@ -311,3 +311,36 @@ function fix(){
 [600,1200,2000,3200,5200,8000].forEach(function(t){setTimeout(function(){try{fix();}catch(e){}},t);});
 new MutationObserver(function(){setTimeout(function(){try{fix();}catch(e){}},90);}).observe(document.body,{childList:true,subtree:true});
 })();
+(function(){
+if(!/creator-b(?:\.html)?\/?$/.test(location.pathname))return;
+var saved={};
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function harvest(){
+ document.querySelectorAll('.work-card').forEach(function(c){
+  var name=c.querySelector('.creator-name');var img=c.querySelector('img');var h=c.querySelector('h3');
+  var title=h?h.textContent.trim():(img?img.alt:'');
+  if(name&&/宮田富本/.test(name.textContent)&&title)saved[title]={title:title,image:img?img.getAttribute('src'):'',href:c.getAttribute('href')||''};
+ });
+ try{creators.b.works.forEach(function(w){var t=w.title||w.t;if(t)saved[t]={title:t,desc:w.description||w.desc||w.d||'',image:w.image||w.img||'',video:w.video||w.v||'',link:w.link||w.affiliate||w.u||''};});}catch(e){}
+}
+function fix(){
+ harvest();
+ var list=Object.keys(saved).map(function(k){return saved[k];}).slice(0,3);
+ if(list.length<3)return;
+ var visible=Array.prototype.filter.call(document.querySelectorAll('.work-card,article'),function(x){return x.offsetParent!==null;});
+ var hash=location.hash.match(/work-b-(\d+)/);
+ var main=document.querySelector('main')||document.body;
+ if(hash){
+  var w=list[parseInt(hash[1],10)]||list[0];
+  if(main.querySelector('.fix-single'))return;
+  main.innerHTML='<section class="fix-works fix-single"><p><a href="/creator-b">宮田富本 の作品一覧へ戻る</a></p><h2>宮田富本 の作品詳細</h2><article class="fix-article"><h3>'+esc(w.title)+'</h3>'+(w.image?'<img src="'+esc(w.image)+'" alt="'+esc(w.title)+'">':'')+(w.desc?'<p>'+esc(w.desc)+'</p>':'')+(w.video?'<video controls preload="metadata" poster="'+esc(w.image)+'" src="'+esc(w.video)+'"></video>':'')+(w.link?'<p><a class="buy-btn" href="'+esc(w.link)+'" target="_blank" rel="noopener sponsored">本編をPRで見る</a></p>':'')+'</article></section>';
+  main.style.setProperty('display','block','important');return;}
+ if(visible.length>=3&&visible.length<=4)return;
+ if(main.querySelector('.fix-works')&&visible.length>=3)return;
+ main.innerHTML='<section class="fix-works"><h2>宮田富本 の作品一覧（全3作品）</h2><p>作品数：3件</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">'+list.map(function(w,i){return '<a class="work-card" href="#work-b-'+i+'"><img src="'+esc(w.image)+'" alt="'+esc(w.title)+'"><h3>'+esc(w.title)+'</h3><p class="creator-name">宮田富本</p><span class="btn">PR</span></a>';}).join('')+'</div></section>';
+ main.style.setProperty('display','block','important');
+ document.querySelectorAll('.work-card').forEach(function(c){if(!c.closest('.fix-works'))c.remove();});
+}
+[300,800,1500,2500,4000,6500,9000].forEach(function(t){setTimeout(function(){try{fix();}catch(e){}},t);});
+new MutationObserver(function(){setTimeout(function(){try{fix();}catch(e){}},60);}).observe(document.body,{childList:true,subtree:true});
+})();
