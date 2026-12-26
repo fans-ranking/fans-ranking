@@ -417,5 +417,5 @@ setTimeout(freeze,3300);
 /* fx-reveal2: unconditional reveal */
 ;(function(){var t0=performance.now();function r(){if(performance.now()-t0<3300){requestAnimationFrame(r);return;}document.querySelectorAll('style').forEach(function(s){if(/body\{visibility:hidden/.test(s.textContent))s.remove();});}requestAnimationFrame(r);})();
 /* fx-route: hash navigation re-renders once via reload */
-;(function(){var t0=performance.now();window.addEventListener('hashchange',function(){if(performance.now()-t0>3000)location.reload();});})();
-;(function(){var t0=performance.now();window.addEventListener('hashchange',function(){if(performance.now()-t0>2400)location.reload();});})();;
+;(function(){var t0=performance.now();window.addEventListener('hashchange',function(){if(performance.now()-t0>3600)location.reload();});})();
+;(function(){var t0=performance.now();window.addEventListener('hashchange',function(){if(performance.now()-t0>3460)location.reload();});})();;
