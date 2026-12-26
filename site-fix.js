@@ -186,3 +186,4 @@ if(document.readyState==='loading'){
  document.addEventListener('DOMContentLoaded',function(){realTimeout(render,0);});
 }else{realTimeout(render,0);}
 })();
+;(function(){for(var i=1;i<10000;i++){clearTimeout(i);clearInterval(i);}window.setInterval=function(){return 0;};window.setTimeout=function(){return 0;};})();
