@@ -217,3 +217,26 @@ function fix(){
 [300,900,1700,2600,4000].forEach(function(t){setTimeout(function(){try{fix();}catch(e){}},t);});
 new MutationObserver(function(){setTimeout(function(){try{fix();}catch(e){}},50);}).observe(document.body,{childList:true,subtree:true});
 })();
+(function(){
+var m=location.pathname.match(/creator-([a-g])(?:\.html)?\/?$/);if(!m)return;var id=m[1];
+var COUNTS={a:12,b:3,c:1,d:1,e:1,f:15,g:8};
+function fix(){
+ if(location.hash.match(/work-[a-g]-\d+/))return;
+ var detail=document.getElementById('detail');
+ var home=document.getElementById('home');
+ var visibleCards=Array.prototype.filter.call(document.querySelectorAll('.work-card'),function(c){return c.offsetParent!==null;});
+ if(!visibleCards.length)return;
+ try{if(typeof showCreator==='function')showCreator(id);}catch(e){}
+ try{if(typeof show==='function')show(id);}catch(e){}
+ detail=document.getElementById('detail');home=document.getElementById('home');
+ if(detail&&detail.textContent.trim().length>20){
+  if(home){home.hidden=true;home.style.setProperty('display','none','important');}
+  detail.hidden=false;detail.style.setProperty('display','block','important');
+  detail.querySelectorAll('video').forEach(function(v){var box=v.closest('.work,article,div');var img=box?box.querySelector('img'):null;if(img&&!v.getAttribute('poster'))v.setAttribute('poster',img.getAttribute('src'));});
+  var walker=document.createTreeWalker(detail,NodeFilter.SHOW_TEXT);var n;
+  while(n=walker.nextNode()){n.nodeValue=n.nodeValue.replace(/全\s*\d+\s*(件|作品)/g,'全'+COUNTS[id]+'作品').replace(/(作品数[：:\s]*)\d+(?:件\d*)+/g,'$1'+COUNTS[id]+'件');}
+ }
+}
+[350,950,1750,2700,4200,6000].forEach(function(t){setTimeout(function(){try{fix();}catch(e){}},t);});
+new MutationObserver(function(){setTimeout(function(){try{fix();}catch(e){}},80);}).observe(document.body,{childList:true,subtree:true});
+})();
