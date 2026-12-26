@@ -412,3 +412,5 @@ function freeze(){
 }
 setTimeout(freeze,2300);
 })();
+/* fx-reveal: remove the hide-until-settled style after freeze */
+;(function(){document.documentElement.classList.add('fx-loading');function r(){if(document.documentElement.classList.contains('fx-loading')){requestAnimationFrame(r);return;}var s=document.querySelector('style');if(s&&/visibility:hidden/.test(s.textContent))s.remove();}requestAnimationFrame(r);})();
