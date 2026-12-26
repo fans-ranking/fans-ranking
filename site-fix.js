@@ -1,5 +1,5 @@
 (function(){'use strict';
-if(window.__fx20261227g)return;window.__fx20261227g=1;
+if(window.__fx20261227h)return;window.__fx20261227h=1;
 var path=location.pathname;
 var cm=path.match(/creator-([a-g])(?:\.html)?\/?$/);
 var pageId=cm?cm[1]:null;
@@ -152,11 +152,14 @@ Object.keys(c).forEach(function(key){if(Array.isArray(c[key]))c[key].forEach(fun
 data[k]={name:k==='e'?NAMES.e:(c.name||NAMES[k]),photo:c.photo||c.avatar||c.profileImage||c.image||c.icon||'',bio:c.bio||c.description||c.profile||'',works:works};
 });
 document.querySelectorAll('article,.work-card,.card').forEach(function(el){
-var a=el.querySelector('a[href*="#work-"]');var k=pageId;
+var a=el.querySelector('a[href*="#work-"]');var vid=el.querySelector('video');
+if(!a&&!vid)return;
+var k=pageId;
 if(a){var mm=(a.getAttribute('href')||'').match(/#work-([a-g])-/);if(mm)k=mm[1];}
 if(!k||!data[k])return;
 var h=el.querySelector('h1,h2,h3');var img=el.querySelector('img');var p=el.querySelector('p');
-var vid=el.querySelector('video');var pr=null;
+if(h&&/^\d+作品$/.test(h.textContent.trim()))return;
+var pr=null;
 el.querySelectorAll('a[href^="http"]').forEach(function(x){if(!pr&&/PR|本編/.test(x.textContent||''))pr=x;});
 if(h)mergeWork(data[k].works,norm({title:h.textContent.trim(),image:img?(img.getAttribute('src')||''):'' ,desc:p?p.textContent.trim():'',video:vid?(vid.getAttribute('src')||(vid.querySelector('source')?vid.querySelector('source').getAttribute('src'):'')||''):'' ,link:pr?pr.href:''}));
 });
