@@ -10,6 +10,7 @@ var COUNTS={a:12,b:3,c:1,d:1,e:1,f:15,g:8};
 var NAMES={a:'【獣会】素人『アオハル』ガチ堕ちch',b:'宮田富本',c:'朝日屋あさひ☀️🌱',d:'ジョン・ウィッグ',e:'花',f:'Kaito【美女と巨乳】',g:'いぶ'};
 var realTimeout=window.setTimeout.bind(window);
 var realClearTimeout=window.clearTimeout.bind(window);
+var realClearInterval=window.clearInterval.bind(window);
 window.setInterval=function(){return 0;};
 window.clearInterval=function(){};
 window.MutationObserver=function(){this.observe=function(){};this.disconnect=function(){};this.takeRecords=function(){return[];};};
@@ -20,7 +21,7 @@ window.addEventListener('load',stop,true);
 var style=document.createElement('style');
 style.textContent='html,body{visibility:visible!important;opacity:1!important;scroll-behavior:auto!important}'
 +'main{visibility:hidden!important}'
-+'html.fx-ready main{visibility:visible!important}'
++'html.fx-ready main{visibility:visible!important;opacity:1!important}'
 +'*{animation:none!important;transition:none!important}'
 +'.fx-wrap{max-width:920px;margin:0 auto;padding:16px 12px 40px;box-sizing:border-box}'
 +'.fx-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}'
@@ -43,7 +44,7 @@ style.textContent='html,body{visibility:visible!important;opacity:1!important;sc
 +'.fx-ccard a{color:inherit;text-decoration:none}.fx-ccard img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#eee}'
 +'.fx-ccard .fx-cname{font-weight:700;margin:10px 6px 4px;font-size:14px}.fx-ccard .fx-ccount{color:#888;font-size:12px}';
 (document.head||document.documentElement).appendChild(style);
-realTimeout(function(){document.documentElement.classList.add('fx-ready');},2500);
+realTimeout(function(){document.documentElement.classList.add('fx-ready');},4000);
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function str(){for(var i=0;i<arguments.length;i++){var v=arguments[i];if(typeof v==='string'&&v.trim())return v.trim();}return '';}
 function norm(w,id,i){
@@ -89,22 +90,29 @@ function collect(){
   a.querySelectorAll('[data-link],[data-url],[data-href]').forEach(function(x){link=link||x.getAttribute('data-link')||x.getAttribute('data-url')||x.getAttribute('data-href')||'';});
   mergeWork(d[m[1]].works,norm({title:title,image:img?(img.getAttribute('src')||''):'' ,link:link},m[1],+m[2]));
  });
- if(pageId){
-  var arts=document.querySelectorAll('main article,main .work,main .detail,#detail .work');
-  var seen=[];
-  arts.forEach(function(a){
-   if(seen.indexOf(a)>-1)return;seen.push(a);
-   var h=a.querySelector('h1,h2,h3');if(!h)return;
-   var title=h.textContent.trim();
-   if(!title||title===d[pageId].name||/作品一覧|クリエイター一覧/.test(title))return;
-   var img=a.querySelector('img');var v=a.querySelector('video');
-   var vsrc=v?(v.getAttribute('src')||(v.querySelector('source')?v.querySelector('source').getAttribute('src'):'')||''):'';
-   var desc='';a.querySelectorAll('p').forEach(function(p){var t=p.textContent.trim();if(t.length>desc.length&&!/作品数|全\d+作品/.test(t))desc=t;});
-   var link='';a.querySelectorAll('a[href^="http"]').forEach(function(x){if(x.hostname!==location.hostname&&/PR|本編|詳細|見る/.test(x.textContent))link=x.href;});
-   mergeWork(d[pageId].works,norm({title:title,description:desc,image:img?(img.getAttribute('src')||''):'',video:vsrc,link:link},pageId,d[pageId].works.length));
-  });
-  if(!d[pageId].photo){var av=document.querySelector('main img');if(av)d[pageId].photo=av.getAttribute('src')||'';}
- }
+ var artSel=pageId?'main article,main .work,main .detail,#detail .work':'main article,main .work';
+ var arts=document.querySelectorAll(artSel);
+ var seen=[];
+ arts.forEach(function(a){
+  if(seen.indexOf(a)>-1)return;seen.push(a);
+  var h=a.querySelector('h1,h2,h3');if(!h)return;
+  var title=h.textContent.trim();
+  if(!title||/作品一覧|クリエイター一覧/.test(title))return;
+  var id=pageId;
+  var wl=a.querySelector('a[href*="#work-"]');
+  if(wl){var mm=(wl.getAttribute('href')||'').match(/work-([a-g])-(\d+)/);if(mm)id=mm[1];}
+  if(!id){
+   Object.keys(COUNTS).forEach(function(k){d[k].works.forEach(function(w){if(w.title===title)id=k;});});
+  }
+  if(!id)return;
+  if(title===d[id].name)return;
+  var img=a.querySelector('img');var v=a.querySelector('video');
+  var vsrc=v?(v.getAttribute('src')||(v.querySelector('source')?v.querySelector('source').getAttribute('src'):'')||''):'';
+  var desc='';a.querySelectorAll('p').forEach(function(p){var t=p.textContent.trim();if(t.length>desc.length&&!/作品数|全\d+作品/.test(t))desc=t;});
+  var link='';a.querySelectorAll('a[href^="http"]').forEach(function(x){if(x.hostname!==location.hostname&&/PR|本編|詳細|見る/.test(x.textContent))link=x.href;});
+  mergeWork(d[id].works,norm({title:title,description:desc,image:img?(img.getAttribute('src')||''):'',video:vsrc,link:link},id,d[id].works.length));
+ });
+ if(pageId&&!d[pageId].photo){var av=document.querySelector('main img');if(av)d[pageId].photo=av.getAttribute('src')||'';}
  document.querySelectorAll('a[href*="creator-"]').forEach(function(a){
   var m=(a.getAttribute('href')||'').match(/creator-([a-g])/);if(!m)return;
   var img=a.querySelector('img');
@@ -162,13 +170,25 @@ function renderCreator(){
  +(c.bio?'<div class="fx-bio">'+esc(c.bio)+'</div>':'')+'</div>'
  +'<div class="fx-grid">'+c.works.map(function(w){return cardHTML(w,c.name);}).join('')+'</div>');
 }
+function hideAge(){
+ try{if(localStorage.getItem('ageVerified')){document.querySelectorAll('#ageGate,[id*=age i],[class*=age i]').forEach(function(x){x.style.display='none';});}}catch(e){}
+}
 function render(){
  try{
-  for(var i=1;i<10000;i++)realClearTimeout(i);
   if(isTop)renderTop();else if(isCreators)renderCreators();else renderCreator();
+  hideAge();
+  for(var i=1;i<10000;i++){realClearTimeout(i);realClearInterval(i);}
+  window.setTimeout=function(){return 0;};
+  window.clearTimeout=function(){};
  }catch(e){document.documentElement.classList.add('fx-ready');}
 }
 document.addEventListener('click',function(e){
+ var btn=e.target.closest?e.target.closest('button,a'):null;
+ if(btn&&/18歳以上/.test(btn.textContent||'')){
+  try{localStorage.setItem('ageVerified','1');}catch(err){}
+  var gate=btn.closest('#ageGate,[id*=age i],[class*=age i],dialog')||document.querySelector('#ageGate');
+  if(gate)gate.style.display='none';
+ }
  var a=e.target.closest?e.target.closest('a'):null;if(!a)return;
  if(a.classList.contains('fx-back')&&pageId&&a.getAttribute('href')==='/creator-'+pageId){
   e.preventDefault();e.stopImmediatePropagation();history.pushState(null,'','/creator-'+pageId);renderCreator();window.scrollTo(0,0);return;
@@ -180,10 +200,9 @@ document.addEventListener('click',function(e){
   }
  }
 },true);
-window.addEventListener('hashchange',function(e){e.stopImmediatePropagation();if(pageId){renderCreator();window.scrollTo(0,0);}},true);
-window.addEventListener('popstate',function(e){e.stopImmediatePropagation();if(pageId){renderCreator();window.scrollTo(0,0);}},true);
+window.addEventListener('hashchange',function(e){e.stopImmediatePropagation();if(pageId&&DATA){renderCreator();window.scrollTo(0,0);}},true);
+window.addEventListener('popstate',function(e){e.stopImmediatePropagation();if(pageId&&DATA){renderCreator();window.scrollTo(0,0);}},true);
 if(document.readyState==='loading'){
- document.addEventListener('DOMContentLoaded',function(){realTimeout(render,0);});
-}else{realTimeout(render,0);}
+ document.addEventListener('DOMContentLoaded',function(){realTimeout(render,700);});
+}else{realTimeout(render,700);}
 })();
-;(function(){for(var i=1;i<10000;i++){clearTimeout(i);clearInterval(i);}window.setInterval=function(){return 0;};window.setTimeout=function(){return 0;};})();
