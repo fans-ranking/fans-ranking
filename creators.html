@@ -54,3 +54,5 @@ footer{padding:20px 16px 36px;text-align:center;color:#777;font-size:12px;line-h
 <script>(function(){var keys=['fansAge','ageVerified','adultVerified','age-verified','fans-age-ok'];function ok(){try{return keys.some(function(k){return localStorage.getItem(k)||sessionStorage.getItem(k);});}catch(e){return false;}}var g=document.getElementById('ageGate');if(!ok())g.hidden=false;document.getElementById('ageYes').onclick=function(){try{keys.forEach(function(k){localStorage.setItem(k,'1');sessionStorage.setItem(k,'1');});}catch(e){}g.hidden=true;};})();</script>
 </body>
 </html>
+<style>#ageGate[hidden]{display:none!important}</style>
+<script>(function(){try{var all=[];for(var i=0;i<localStorage.length;i++)all.push(localStorage.key(i));for(var j=0;j<sessionStorage.length;j++)all.push(sessionStorage.key(j));if(all.some(function(k){return /age|adult|18/i.test(k||'');}))document.getElementById('ageGate').hidden=true;}catch(e){}})();</script>
