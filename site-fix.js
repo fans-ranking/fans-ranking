@@ -1,5 +1,5 @@
 (function(){'use strict';
-if(window.__fx20261227f)return;window.__fx20261227f=1;
+if(window.__fx20261227g)return;window.__fx20261227g=1;
 var path=location.pathname;
 var cm=path.match(/creator-([a-g])(?:\.html)?\/?$/);
 var pageId=cm?cm[1]:null;
@@ -119,13 +119,23 @@ if(cur2&&nm&&!w2.image)w2.image=SLUGS[cur2]+'-work'+nm[1]+'.jpg';
 if(cur2&&nm&&!w2.video)w2.video=SLUGS[cur2]+(cur2==='a'?'-sample':'-work')+nm[1]+'.mp4';
 w2._k=cur2;out.push(w2);
 }
-var kaitoIdx=0,re4=/\[\s*'((?:\\.|[^'\\])*)'\s*,\s*'((?:\\.|[^'\\])*)'\s*,\s*'(https:[^']+)'\s*\]/g;
-while((m=re4.exec(text))){
-var ctx2=text.slice(m.index,m.index+4000);
-if(ctx2.indexOf('kaito-work')<0)continue;
-var n4=9+kaitoIdx++;
-out.push({title:m[1],desc:m[2],link:m[3],image:'kaito-work'+n4+'.jpg',video:'kaito-work'+n4+'.mp4',_k:'f'});
+document.querySelectorAll('script').forEach(function(s){
+var st=s.textContent;
+if(st.indexOf('kaito-work')<0||st.indexOf('var W=')<0)return;
+var seg=st.slice(st.indexOf('var W='));
+var strs=[],i=0;
+while(i<seg.length&&strs.length<21){
+if(seg[i]==="'"){
+var j=i+1,outS='';
+while(j<seg.length){if(seg[j]==='\\'){outS+=seg[j+1];j+=2;continue;}if(seg[j]==="'")break;outS+=seg[j];j++;}
+strs.push(outS);i=j+1;
+}else i++;
 }
+for(var t=0;t+2<strs.length;t+=3){
+var n4=9+(t/3);
+out.push({title:strs[t],desc:strs[t+1],link:strs[t+2],image:'kaito-work'+n4+'.jpg',video:'kaito-sample'+n4+'.mp4',_k:'f'});
+}
+});
 return out;
 }
 var DATA=null,TOP=null,rendered=false;
