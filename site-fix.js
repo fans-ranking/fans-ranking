@@ -26,10 +26,10 @@ function norm(w,id,i){if(!w)return null;var o={title:w.title||w.name||w.t||'',de
  return o;}
 var DATA=null;
 function harvest(id){
- var arts=document.querySelectorAll('article');var out=[];
- arts.forEach(function(a){var h=a.querySelector('h2,h3');if(!h)return;var img=a.querySelector('img');var v=a.querySelector('video');var vs=v?(v.getAttribute('src')||''):'';var link='';a.querySelectorAll('a').forEach(function(x){if(/PR|本編|詳細|見る/.test(x.textContent)&&x.href)link=x.href;});
+ var out=[];
+ document.querySelectorAll('article').forEach(function(a){var h=a.querySelector('h2,h3');if(!h)return;var img=a.querySelector('img');var v=a.querySelector('video');var link='';a.querySelectorAll('a').forEach(function(x){if(/PR|本編|詳細|見る/.test(x.textContent)&&x.href)link=x.href;});
   var desc='';a.querySelectorAll('p').forEach(function(p){if(p.textContent.trim().length>desc.length&&!/作品数/.test(p.textContent))desc=p.textContent.trim();});
-  out.push(norm({title:h.textContent.trim(),description:desc,image:img?img.getAttribute('src'):'',video:vs,link:link},id,out.length));});
+  out.push(norm({title:h.textContent.trim(),description:desc,image:img?img.getAttribute('src'):'',video:v?(v.getAttribute('src')||''):'',link:link},id,out.length));});
  return out;}
 function getData(){
  var src=null;try{src=(typeof creators!=='undefined')?creators:null;}catch(e){}
@@ -37,15 +37,15 @@ function getData(){
  var d={};
  if(src){Object.keys(COUNTS).forEach(function(id){var c=src[id];if(c)d[id]={name:c.name||c.n||'',works:(c.works||c.w||c.items||[]).map(function(w,i){return norm(w,id,i);})};});}
  Object.keys(COUNTS).forEach(function(id){if(!d[id])d[id]={name:'',works:[]};});
- if(pageId&&d[pageId].works.length<COUNTS[pageId]){var h=harvest(pageId);h.forEach(function(w){if(w.title&&!d[pageId].works.some(function(x){return x.title===w.title;}))d[pageId].works.push(w);});}
+ if(pageId&&d[pageId].works.length<COUNTS[pageId]){harvest(pageId).forEach(function(w){if(w.title&&!d[pageId].works.some(function(x){return x.title===w.title;}))d[pageId].works.push(w);});}
  Object.keys(COUNTS).forEach(function(id){d[id].works=d[id].works.filter(function(w){return w&&w.title;}).slice(0,COUNTS[id]);});
  DATA=d;return d;}
-function nameOf(id){var d=DATA||getData();if(d[id]&&d[id].name)return d[id].name;return {a:'【獣会】素人『アオハル』ガチ堕ちch',b:'宮田富本',c:'朝日屋あさひ',d:'',e:'',f:'Kaito【美女と巨乳】',g:'いぶ'}[id]||'';}
+function nameOf(id){var d=DATA||getData();if(d[id]&&d[id].name)return d[id].name;return {a:'【獣会】素人『アオハル』ガチ堕ちch',b:'宮田富本',c:'朝日屋あさひ',f:'Kaito【美女と巨乳】',g:'いぶ'}[id]||'';}
 function workOf(id,i){var d=DATA||getData();return d[id]?d[id].works[i]:null;}
 function findByTitle(t){var d=DATA||getData();for(var id in d){for(var i=0;i<d[id].works.length;i++){if(d[id].works[i].title===t)return{id:id,index:i,work:d[id].works[i]};}}return null;}
 var KEYS=['fansAgeConfirmed','ageConfirmed','fans_age_confirmed','age_confirmed'];
 function confirmed(){try{return KEYS.some(function(k){return sessionStorage.getItem(k)==='1'||sessionStorage.getItem(k)==='true';});}catch(e){return false;}}
-function hideGates(){document.querySelectorAll('.age-gate,#ageGate,#age-gate').forEach(function(g){g.hidden=true;g.style.display='none';});}
+function hideGates(){document.querySelectorAll('.age-gate,#ageGate,#age-gate').forEach(function(g){g.hidden=true;g.style.setProperty('display','none','important');});}
 function ensureGate(){
  if(confirmed()){hideGates();return;}
  var g=document.querySelector('.age-gate,#ageGate,#age-gate');
@@ -53,24 +53,23 @@ function ensureGate(){
   g.innerHTML='<div style="background:#fff;color:#111;max-width:420px;margin:auto;padding:28px;border-radius:16px;text-align:center"><h2>年齢確認</h2><p>このサイトは18歳以上の方を対象としています。</p><p>あなたは18歳以上ですか？</p><button type="button" style="background:#e91e63;color:#fff;border:0;border-radius:999px;padding:12px 28px;font-weight:700;cursor:pointer">18歳以上です</button><p><a href="https://www.google.com/">いいえ、退出する</a></p></div>';
   g.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.85);padding:20px';
   document.body.appendChild(g);}
- else{g.hidden=false;g.style.display='';}}
+ else{g.hidden=false;g.style.removeProperty('display');}}
 document.addEventListener('click',function(e){
  var t=e.target.closest?e.target.closest('button,a'):null;
  if(t&&/18歳以上です/.test(t.textContent)){try{KEYS.forEach(function(k){sessionStorage.setItem(k,'1');});}catch(err){}hideGates();}
 },true);
-function cardHTML(id,i,w){return '<img src="'+esc(w.image)+'" alt="'+esc(w.title)+'" loading="lazy"><h3>'+esc(w.title)+'</h3><p class="creator-name">'+esc(nameOf(id))+'</p><span class="btn">PR</span>';}
+function cardHTML(id,w){return '<img src="'+esc(w.image)+'" alt="'+esc(w.title)+'" loading="lazy"><h3>'+esc(w.title)+'</h3><p class="creator-name">'+esc(nameOf(id))+'</p><span class="btn">PR</span>';}
 function normalizeCards(){
  var seen={};
  document.querySelectorAll('.work-card').forEach(function(card){
-  var href=card.getAttribute('href')||'';var m=href.match(/work-([a-g])-(\d+)/);
+  var m=(card.getAttribute('href')||'').match(/work-([a-g])-(\d+)/);
   var id=m?m[1]:null,idx=m?parseInt(m[2],10):-1;
   if(!m){var h=card.querySelector('h3');var f=h?findByTitle(h.textContent.trim()):null;if(f){id=f.id;idx=f.index;card.setAttribute('href','#work-'+id+'-'+idx);}}
-  var key=id+'-'+idx;
-  if(id&&seen[key]){card.remove();return;}
-  if(id)seen[key]=1;
+  if(id&&seen[id+'-'+idx]){card.remove();return;}
+  if(id)seen[id+'-'+idx]=1;
   var w=id?workOf(id,idx):null;
-  if(w){card.innerHTML=cardHTML(id,idx,w);}
-  else{card.querySelectorAll('.play,.play-icon,.play-btn').forEach(function(x){x.remove();});}
+  if(w)card.innerHTML=cardHTML(id,w);
+  else card.querySelectorAll('.play,.play-icon,.play-btn').forEach(function(x){x.remove();});
  });}
 function fixCounts(singleId){
  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
@@ -84,8 +83,8 @@ function fixCounts(singleId){
   if(cid&&COUNTS[cid]){
    nt=nt.replace(/全\s*\d+\s*作品/g,'全'+COUNTS[cid]+'作品');
    if(pageId)nt=nt.replace(/全\s*\d+\s*件/g,'全'+COUNTS[cid]+'作品');
-   nt=nt.replace(/(作品数[：:\s]*)\d+\s*件/g,'$1'+COUNTS[cid]+'件');
-   nt=nt.replace(/(作品数[：:\s]*)\d+(?!\s*件)/g,'$1'+COUNTS[cid]+'件');
+   nt=nt.replace(/(作品数[：:\s]*)\d+(?:件\d*)+/g,'$1'+COUNTS[cid]+'件');
+   nt=nt.replace(/(作品数[：:\s]*)\d+(?![0-9件])/g,'$1'+COUNTS[cid]+'件');
    if(isCreators)nt=nt.replace(/\d+\s*作品/g,COUNTS[cid]+'作品');
   }
   if(nt!==t)n.nodeValue=nt;
@@ -110,38 +109,40 @@ function fixArticles(){
   var src=v.getAttribute('src')||'';var d=DATA||getData();var poster=img?img.getAttribute('src'):'';
   if(!poster){for(var id in d){d[id].works.forEach(function(w){if(w.video&&src.indexOf(w.video.split('/').pop())>=0)poster=w.image;});}}
   if(poster)v.setAttribute('poster',poster);v.setAttribute('preload','metadata');});}
-function articleHTML(id,i,w){
+function articleHTML(w){
  return '<article class="fix-article"><h3>'+esc(w.title)+'</h3>'
  +(w.image?'<img src="'+esc(w.image)+'" alt="'+esc(w.title)+'">':'')
  +(w.desc?'<p>'+esc(w.desc)+'</p>':'')
  +(w.video?'<video controls preload="metadata" poster="'+esc(w.image)+'" src="'+esc(w.video)+'"></video>':'')
  +(w.link?'<p><a class="buy-btn" href="'+esc(w.link)+'" target="_blank" rel="noopener sponsored">本編をPRで見る</a></p>':'')
  +'</article>';}
-function container(){return document.querySelector('#detail,#detailView,#creatorDetail')||document.querySelector('main')||document.body;}
+function container(){return document.querySelector('main')||document.querySelector('#detail,#detailView,#creatorDetail')||document.body;}
+function showEl(el){el.hidden=false;el.style.setProperty('display','block','important');}
+function hideHome(){document.querySelectorAll('#home,#homeView,.home-view').forEach(function(x){x.hidden=true;x.style.setProperty('display','none','important');});}
 function renderCreator(id){
  var d=DATA||getData();var works=d[id].works;
  if(!works.length)return;
- document.querySelectorAll('#home,#homeView,.home-view').forEach(function(x){x.hidden=true;});
- var c=container();c.hidden=false;c.style.display='';
+ var existing=document.querySelectorAll('article').length;
+ var cards=document.querySelectorAll('.work-card').length;
+ if(existing>=COUNTS[id]&&!document.querySelector('.fix-works'))return;
+ hideHome();
+ var c=container();showEl(c);
  var html='<h2>'+esc(nameOf(id))+' の作品一覧（全'+COUNTS[id]+'作品）</h2><p>作品数：'+COUNTS[id]+'件</p>'
-  +works.map(function(w,i){return articleHTML(id,i,w);}).join('');
+  +works.map(articleHTML).join('');
  var old=c.querySelector('.fix-works');
- if(old){old.innerHTML=html;}
+ if(old){old.innerHTML=html;showEl(old);}
  else{
-  var grid=c.querySelector('#worksGrid,.works-grid,#detailWorks,.detail-works');
   var wrap=document.createElement('section');wrap.className='fix-works';wrap.innerHTML=html;
-  if(grid&&grid!==c){grid.replaceWith(wrap);}
-  else if(c===document.body){var main=document.createElement('main');main.appendChild(wrap);document.body.appendChild(main);}
-  else{c.appendChild(wrap);}}
+  if(cards>0)c.insertBefore(wrap,c.firstChild);else c.appendChild(wrap);}
  c.querySelectorAll('.work-card').forEach(function(card){card.remove();});
  c.querySelectorAll('h1,h2,h3,p').forEach(function(el){if(!el.closest('.fix-works')&&/全\s*\d+\s*(件|作品)/.test(el.textContent))el.hidden=true;});
 }
 function renderSingle(id,idx){
  var w=workOf(id,idx);if(!w)return false;
- document.querySelectorAll('#home,#homeView,.home-view').forEach(function(x){x.hidden=true;});
- var c=container();c.hidden=false;c.style.display='';
+ hideHome();
+ var c=container();showEl(c);
  var html='<section class="fix-works fix-single"><p><a href="/creator-'+id+'">'+esc(nameOf(id))+' の作品一覧へ戻る</a></p>'
-  +'<h2>'+esc(nameOf(id))+' の作品詳細</h2>'+articleHTML(id,idx,w)+'</section>';
+  +'<h2>'+esc(nameOf(id))+' の作品詳細</h2>'+articleHTML(w)+'</section>';
  var old=c.querySelector('.fix-works');
  if(old)old.outerHTML=html;else c.innerHTML=html;
  window.scrollTo(0,0);return true;}
@@ -167,7 +168,7 @@ function route(final){
  getData();
  var m=location.hash.match(/work-([a-g])-(\d+)/);
  if(m){renderSingle(m[1],parseInt(m[2],10));fixCounts(m[1]);ensureGate();return;}
- if(pageId){renderCreator(pageId);}
+ if(pageId)renderCreator(pageId);
  normalizeCards();fixArticles();fixCounts(null);
  if(final&&isTop&&!routed){shuffleTop();routed=true;}
  ensureGate();}
