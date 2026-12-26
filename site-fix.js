@@ -240,3 +240,38 @@ function fix(){
 [350,950,1750,2700,4200,6000].forEach(function(t){setTimeout(function(){try{fix();}catch(e){}},t);});
 new MutationObserver(function(){setTimeout(function(){try{fix();}catch(e){}},80);}).observe(document.body,{childList:true,subtree:true});
 })();
+(function(){
+var m=location.pathname.match(/creator-([a-g])(?:\.html)?\/?$/);if(!m)return;var id=m[1];
+var COUNTS={a:12,b:3,c:1,d:1,e:1,f:15,g:8};
+var NAMES={a:'【獣会】素人『アオハル』ガチ堕ちch',b:'宮田富本',c:'朝日屋あさひ',f:'Kaito【美女と巨乳】',g:'いぶ'};
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+var saved={};
+function harvest(){
+ document.querySelectorAll('.work-card').forEach(function(c){var mm=(c.getAttribute('href')||'').match(/work-([a-g])-(\d+)/);if(!mm||mm[1]!==id)return;var img=c.querySelector('img');var h=c.querySelector('h3');var title=h?h.textContent.trim():(img?img.alt:'');if(title)saved[mm[2]]={title:title,image:img?img.getAttribute('src'):''};});
+ document.querySelectorAll('#detail .work,#detail article,.work').forEach(function(a){var h=a.querySelector('h2,h3');if(!h)return;var title=h.textContent.trim();Object.keys(saved).forEach(function(k){if(saved[k].title===title){var img=a.querySelector('img');var v=a.querySelector('video');var desc='';a.querySelectorAll('p').forEach(function(p){if(p.textContent.trim().length>desc.length)desc=p.textContent.trim();});var link='';a.querySelectorAll('a').forEach(function(x){if(/PR|本編/.test(x.textContent))link=x.href;});saved[k].desc=desc;saved[k].video=v?(v.getAttribute('src')||''):'';saved[k].link=link;if(img)saved[k].image=img.getAttribute('src');}});});
+ try{var c=creators[id];(c.works||c.w||[]).forEach(function(w,i){saved[i]={title:w.title||w.t||'',desc:w.description||w.desc||w.d||'',image:w.image||w.img||'',video:w.video||w.v||'',link:w.link||w.affiliate||w.u||w.url||''};});}catch(e){}
+}
+function article(w){return '<article class="fix-article"><h3>'+esc(w.title)+'</h3>'+(w.image?'<img src="'+esc(w.image)+'" alt="'+esc(w.title)+'">':'')+(w.desc?'<p>'+esc(w.desc)+'</p>':'')+(w.video?'<video controls preload="metadata" poster="'+esc(w.image)+'" src="'+esc(w.video)+'"></video>':'')+(w.link?'<p><a class="buy-btn" href="'+esc(w.link)+'" target="_blank" rel="noopener sponsored">本編をPRで見る</a></p>':'')+'</article>';}
+function fix(){
+ harvest();
+ var keys=Object.keys(saved).sort(function(a,b){return a-b;});
+ if(keys.length<COUNTS[id])return;
+ var main=document.querySelector('main')||document.body;
+ var hash=location.hash.match(/work-([a-g])-(\d+)/);
+ if(hash&&hash[1]===id){
+  var w=saved[hash[2]];if(!w)return;
+  if(main.querySelector('.fix-single')&&main.textContent.indexOf(w.title)>=0&&(!w.desc||main.textContent.indexOf(w.desc.slice(0,20))>=0))return;
+  main.innerHTML='<section class="fix-works fix-single"><p><a href="/creator-'+id+'">'+esc(NAMES[id]||'')+' の作品一覧へ戻る</a></p><h2>'+esc(NAMES[id]||'')+' の作品詳細</h2>'+article(w)+'</section>';
+  main.style.setProperty('display','block','important');return;}
+ if(hash)return;
+ var visibleCards=Array.prototype.filter.call(document.querySelectorAll('.work-card'),function(c){return c.offsetParent!==null;});
+ var other=visibleCards.some(function(c){var mm=(c.getAttribute('href')||'').match(/work-([a-g])-/);return mm&&mm[1]!==id;});
+ var visibleArts=Array.prototype.filter.call(document.querySelectorAll('article'),function(a){return a.offsetParent!==null;});
+ if(!other&&visibleArts.length>=COUNTS[id])return;
+ if(!other&&main.querySelector('.fix-works'))return;
+ main.innerHTML='<section class="fix-works"><h2>'+esc(NAMES[id]||'')+' の作品一覧（全'+COUNTS[id]+'作品）</h2><p>作品数：'+COUNTS[id]+'件</p>'+keys.slice(0,COUNTS[id]).map(function(k){return article(saved[k]);}).join('')+'</section>';
+ main.style.setProperty('display','block','important');
+}
+[400,1000,1800,2800,4500,6500].forEach(function(t){setTimeout(function(){try{fix();}catch(e){}},t);});
+new MutationObserver(function(){setTimeout(function(){try{fix();}catch(e){}},60);}).observe(document.body,{childList:true,subtree:true});
+})();
