@@ -291,3 +291,23 @@ function fix(){
 [500,1100,1900,3000,5000,7500].forEach(function(t){setTimeout(function(){try{fix();}catch(e){}},t);});
 new MutationObserver(function(){setTimeout(function(){try{fix();}catch(e){}},70);}).observe(document.body,{childList:true,subtree:true});
 })();
+(function(){
+var NAMES={a:'【獣会】素人『アオハル』ガチ堕ちch',b:'宮田富本',c:'朝日屋あさひ',f:'Kaito【美女と巨乳】',g:'いぶ'};
+function fix(){
+ document.querySelectorAll('.work-card').forEach(function(c){
+  var mm=(c.getAttribute('href')||'').match(/work-([a-g])-/);var id=mm?mm[1]:(location.pathname.match(/creator-([a-g])/)||[])[1];
+  c.querySelectorAll('*').forEach(function(x){if(/^[▶►\s]+$/.test(x.textContent)&&!x.querySelector('img'))x.remove();});
+  var img=c.querySelector('img');var h=c.querySelector('h3');if(!img||!h)return;
+  if(img.alt&&h.textContent.trim()!==img.alt&&id==='f')h.textContent=img.alt;
+  var name=c.querySelector('.creator-name');
+  if(!name){name=document.createElement('p');name.className='creator-name';name.textContent=NAMES[id]||'';c.appendChild(name);}
+  else if(!name.textContent.trim())name.textContent=NAMES[id]||'';
+  var btn=c.querySelector('.btn');
+  if(!btn){btn=document.createElement('span');btn.className='btn';btn.textContent='PR';c.appendChild(btn);}
+  btn.textContent='PR';
+ });
+ document.querySelectorAll('video').forEach(function(v){if(v.getAttribute('poster'))return;var box=v.closest('article,.work,section,div');var img=box?box.querySelector('img'):null;if(img)v.setAttribute('poster',img.getAttribute('src'));});
+}
+[600,1200,2000,3200,5200,8000].forEach(function(t){setTimeout(function(){try{fix();}catch(e){}},t);});
+new MutationObserver(function(){setTimeout(function(){try{fix();}catch(e){}},90);}).observe(document.body,{childList:true,subtree:true});
+})();
