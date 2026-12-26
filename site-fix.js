@@ -418,3 +418,4 @@ setTimeout(freeze,2300);
 ;(function(){var t0=performance.now();function r(){if(performance.now()-t0<2600){requestAnimationFrame(r);return;}document.querySelectorAll('style').forEach(function(s){if(/body\{visibility:hidden/.test(s.textContent))s.remove();});}requestAnimationFrame(r);})();
 /* fx-route: hash navigation re-renders once via reload */
 ;(function(){var t0=performance.now();window.addEventListener('hashchange',function(){if(performance.now()-t0>3000)location.reload();});})();
+;(function(){var t0=performance.now();window.addEventListener('hashchange',function(){if(performance.now()-t0>2400)location.reload();});})();
