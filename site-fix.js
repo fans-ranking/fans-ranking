@@ -182,3 +182,38 @@ setTimeout(function(){
 window.addEventListener('hashchange',function(){try{route(false);}catch(e){}});
 ensureGate();
 })();
+(function(){
+var COUNTS={a:12,b:3,c:1,d:1,e:1,f:15,g:8};
+var m=location.pathname.match(/creator-([a-g])(?:\.html)?\/?$/);if(!m)return;var id=m[1];
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function works(){try{var c=creators[id];return (c.works||c.w||[]).map(function(w,i){return{title:w.title||w.t||'',desc:w.description||w.desc||w.d||'',image:w.image||w.img||(id==='g'?'ibu-work'+(i+1)+'.jpg':''),video:w.video||w.v||'',link:w.link||w.u||w.url||''};}).filter(function(w){return w.title;}).slice(0,COUNTS[id]);}catch(e){return[];}}
+function name(){try{return creators[id].name||creators[id].n||'';}catch(e){return'';}}
+var busy=false;
+function fix(){
+ if(busy)return;
+ var hash=location.hash.match(/work-([a-g])-(\d+)/);
+ var ws=works();if(!ws.length)return;
+ var main=document.querySelector('main')||document.body;
+ if(hash){
+  var w=ws[parseInt(hash[2],10)];if(!w||hash[1]!==id&&false)return;
+  var all=null;try{var c2=creators[hash[1]];all=(c2.works||c2.w||[])[parseInt(hash[2],10)];}catch(e){}
+  if(all)w={title:all.title||all.t||'',desc:all.description||all.desc||all.d||'',image:all.image||all.img||'',video:all.video||all.v||'',link:all.link||all.u||all.url||''};
+  if(document.querySelector('.fix-single')&&document.body.textContent.indexOf(w.desc.slice(0,20))>=0)return;
+  busy=true;
+  main.innerHTML='<section class="fix-works fix-single"><p><a href="/creator-'+hash[1]+'">作品一覧へ戻る</a></p><h2>作品詳細</h2><article class="fix-article"><h3>'+esc(w.title)+'</h3>'+(w.image?'<img src="'+esc(w.image)+'" alt="'+esc(w.title)+'">':'')+(w.desc?'<p>'+esc(w.desc)+'</p>':'')+(w.video?'<video controls preload="metadata" poster="'+esc(w.image)+'" src="'+esc(w.video)+'"></video>':'')+(w.link?'<p><a class="buy-btn" href="'+esc(w.link)+'" target="_blank" rel="noopener sponsored">本編をPRで見る</a></p>':'')+'</article></section>';
+  main.style.setProperty('display','block','important');busy=false;return;}
+ var visibleCards=Array.prototype.filter.call(document.querySelectorAll('.work-card'),function(c){return c.offsetParent!==null;});
+ var visibleArts=Array.prototype.filter.call(document.querySelectorAll('article'),function(a){return a.offsetParent!==null;});
+ if(!visibleCards.length&&visibleArts.length>=COUNTS[id])return;
+ if(document.querySelector('.fix-works')&&!visibleCards.length)return;
+ busy=true;
+ var html='<section class="fix-works"><h2>'+esc(name())+' の作品一覧（全'+COUNTS[id]+'作品）</h2><p>作品数：'+COUNTS[id]+'件</p>'+ws.map(function(w){return '<article class="fix-article"><h3>'+esc(w.title)+'</h3>'+(w.image?'<img src="'+esc(w.image)+'" alt="'+esc(w.title)+'">':'')+(w.desc?'<p>'+esc(w.desc)+'</p>':'')+(w.video?'<video controls preload="metadata" poster="'+esc(w.image)+'" src="'+esc(w.video)+'"></video>':'')+(w.link?'<p><a class="buy-btn" href="'+esc(w.link)+'" target="_blank" rel="noopener sponsored">本編をPRで見る</a></p>':'')+'</article>';}).join('')+'</section>';
+ var old=main.querySelector('.fix-works');
+ if(old)old.outerHTML=html;else main.insertAdjacentHTML('afterbegin',html);
+ main.querySelectorAll('.work-card').forEach(function(c){c.remove();});
+ main.querySelectorAll('h1,h2,h3,p').forEach(function(el){if(!el.closest('.fix-works')&&/全\s*\d+\s*(件|作品)/.test(el.textContent))el.hidden=true;});
+ main.style.setProperty('display','block','important');
+ busy=false;}
+[300,900,1700,2600,4000].forEach(function(t){setTimeout(function(){try{fix();}catch(e){}},t);});
+new MutationObserver(function(){setTimeout(function(){try{fix();}catch(e){}},50);}).observe(document.body,{childList:true,subtree:true});
+})();
