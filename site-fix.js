@@ -344,3 +344,29 @@ function fix(){
 [300,800,1500,2500,4000,6500,9000].forEach(function(t){setTimeout(function(){try{fix();}catch(e){}},t);});
 new MutationObserver(function(){setTimeout(function(){try{fix();}catch(e){}},60);}).observe(document.body,{childList:true,subtree:true});
 })();
+(function(){
+if(!/creator-b(?:\.html)?\/?$/.test(location.pathname))return;
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+var done=false;
+function render(list){
+ if(done||list.length<3)return;done=true;
+ var main=document.querySelector('main')||document.body;
+ var hash=location.hash.match(/work-b-(\d+)/);
+ if(hash){var w=list[parseInt(hash[1],10)]||list[0];
+  main.innerHTML='<section class="fix-works fix-single"><p><a href="/creator-b">宮田富本 の作品一覧へ戻る</a></p><h2>宮田富本 の作品詳細</h2><article class="fix-article"><h3>'+esc(w.title)+'</h3><img src="'+esc(w.image)+'" alt="'+esc(w.title)+'"></article></section>';}
+ else{
+  main.innerHTML='<section class="fix-works"><h2>宮田富本 の作品一覧（全3作品）</h2><p>作品数：3件</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">'+list.slice(0,3).map(function(w,i){return '<a class="work-card" href="#work-b-'+i+'"><img src="'+esc(w.image)+'" alt="'+esc(w.title)+'"><h3>'+esc(w.title)+'</h3><p class="creator-name">宮田富本</p><span class="btn">PR</span></a>';}).join('')+'</div></section>';}
+ main.style.setProperty('display','block','important');
+ document.querySelectorAll('.work-card').forEach(function(c){if(!c.closest('.fix-works'))c.remove();});
+}
+function harvestDoc(doc){
+ var out=[];var seen={};
+ doc.querySelectorAll('.work-card').forEach(function(c){var name=c.querySelector('.creator-name');var img=c.querySelector('img');var h=c.querySelector('h3');var title=h?h.textContent.trim():(img?img.alt:'');
+  if(name&&/宮田富本/.test(name.textContent)&&title&&!seen[title]){seen[title]=1;out.push({title:title,image:img?img.getAttribute('src'):''});}});
+ return out;}
+function start(){
+ var local=harvestDoc(document);if(local.length>=3){render(local);return;}
+ var f=document.createElement('iframe');f.src='/?from=creator-b';f.style.display='none';document.body.appendChild(f);
+ var tries=0;var iv=setInterval(function(){tries++;try{var list=harvestDoc(f.contentDocument);if(list.length>=3){clearInterval(iv);render(list);f.remove();}}catch(e){}if(tries>20)clearInterval(iv);},500);}
+setTimeout(start,600);
+})();
