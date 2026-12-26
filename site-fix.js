@@ -1,5 +1,5 @@
 (function(){'use strict';
-if(window.__fx20261227b)return;window.__fx20261227b=1;
+if(window.__fx20261227c)return;window.__fx20261227c=1;
 var path=location.pathname;
 var cm=path.match(/creator-([a-g])(?:\.html)?\/?$/);
 var pageId=cm?cm[1]:null;
@@ -9,13 +9,20 @@ if(!pageId&&!isCreators&&!isTop)return;
 var COUNTS={a:12,b:3,c:1,d:1,e:1,f:15,g:8};
 var NAMES={a:'アオハルch',b:'宮田富本',c:'朝日屋あさひ☀️☀️',d:'ジョン・ウィッグ',e:'花@個別指導はな先生',f:'Kaito',g:'いぶ'};
 var KEYS=['a','b','c','d','e','f','g'];
-/* 後追い書き換え（チラつきの原因）を最初の描画前に止める */
-var realTimeout=window.setTimeout.bind(window);
-window.setInterval=function(){return 0;};
-window.setTimeout=function(){return 0;};
-window.clearInterval=function(){};
-window.clearTimeout=function(){};
-window.MutationObserver=function(){this.observe=function(){};this.disconnect=function(){};this.takeRecords=function(){return[];};};
+/* 既存スクリプトのタイマーは記録だけして、描画直前に全て止める（描画後の書き換え＝チラつき防止） */
+var realTimeout=window.setTimeout.bind(window),realInterval=window.setInterval.bind(window);
+var realClearTimeout=window.clearTimeout.bind(window),realClearInterval=window.clearInterval.bind(window);
+var timerIds=[];
+window.setInterval=function(){var id=realInterval.apply(window,arguments);timerIds.push(id);return id;};
+window.setTimeout=function(){var id=realTimeout.apply(window,arguments);timerIds.push(id);return id;};
+var observers=[],RealMO=window.MutationObserver;
+if(RealMO){window.MutationObserver=function(cb){var o=new RealMO(cb);observers.push(o);return o;};}
+function stopAllTimers(){
+timerIds.forEach(function(id){realClearInterval(id);realClearTimeout(id);});timerIds=[];
+window.setInterval=function(){return 0;};window.setTimeout=function(){return 0;};
+window.clearInterval=function(){};window.clearTimeout=function(){};
+observers.forEach(function(o){try{o.disconnect();}catch(e){}});observers=[];
+}
 function stop(e){e.stopImmediatePropagation();}
 window.addEventListener('scroll',stop,true);
 window.addEventListener('resize',stop,true);
@@ -23,7 +30,6 @@ window.addEventListener('hashchange',function(e){e.stopImmediatePropagation();if
 window.addEventListener('popstate',function(e){e.stopImmediatePropagation();if(rendered)render();},true);
 var origAdd=window.addEventListener.bind(window);
 window.addEventListener=function(type,fn,opt){if(type==='load'||type==='hashchange'||type==='popstate')return;return origAdd(type,fn,opt);};
-/* 年齢確認済みなら最初から出さない */
 function ageOk(){try{return !!(sessionStorage.getItem('ageVerified')||sessionStorage.getItem('ageConfirmed')||localStorage.getItem('ageVerified')||localStorage.getItem('ageConfirmed'));}catch(e){return false;}}
 if(ageOk())document.documentElement.classList.add('fx-age-ok');
 var AGE='#ageGate,.age-gate,#ageModal,.age-modal,#ageCheck,.age-check,.age-overlay';
@@ -69,9 +75,15 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function norm(w){w=w||{};return{title:w.title||w.name||'',image:w.image||w.thumbnail||w.thumb||w.img||w.poster||'',desc:w.desc||w.description||w.text||'',video:w.video||w.sampleVideo||w.videoUrl||w.sample||'',link:w.link||w.affiliate||w.url||w.purchaseUrl||w.affiliateUrl||''};}
 function sameTitle(a,b){a=String(a||'').trim();b=String(b||'').trim();if(!a||!b)return false;return a===b||a.indexOf(b)===0||b.indexOf(a)===0;}
 function mergeWork(list,w){if(!w.title)return;for(var i=0;i<list.length;i++){if(sameTitle(list[i].title,w.title)){var o=list[i];if(w.title.length>o.title.length)o.title=w.title;if(!o.image)o.image=w.image;if((w.desc||'').length>(o.desc||'').length)o.desc=w.desc;if(!o.video)o.video=w.video;if(!o.link)o.link=w.link;return;}}list.push(w);}
-function field(obj,name){var m=obj.match(new RegExp(name+'\\s*:\\s*"((?:\\\\.|[^"\\\\])*)"'));if(!m)return '';try{return JSON.parse('"'+m[1]+'"');}catch(e){return m[1];}}
-function extractAt(text,start){var depth=0,inStr=false,escCh=false;for(var i=start;i<text.length;i++){var c=text[i];if(inStr){if(escCh)escCh=false;else if(c==='\\')escCh=true;else if(c==='"')inStr=false;continue;}if(c==='"')inStr=true;else if(c==='{')depth++;else if(c==='}'){depth--;if(depth===0)return text.slice(start,i+1);}}return text.slice(start,start+3000);}
-/* 元データ（ページ内スクリプト）から動画・リンク等を描画前に補完する。通信・後追い描画はしない */
+function field(obj,name){
+var m=obj.match(new RegExp(name+'\\s*:\\s*"((?:\\\\.|[^"\\\\])*)"'));
+if(m){try{return JSON.parse('"'+m[1]+'"');}catch(e){return m[1];}}
+m=obj.match(new RegExp(name+"\\s*:\\s*'((?:\\\\.|[^'\\\\])*)'"));
+if(m)return m[1].replace(/\\\\'/g,"'");
+return '';
+}
+function extractAt(text,start){var depth=0,inStr=false,quote='',escCh=false;for(var i=start;i<text.length;i++){var c=text[i];if(inStr){if(escCh)escCh=false;else if(c==='\\')escCh=true;else if(c===quote)inStr=false;continue;}if(c==='"'||c==="'"){inStr=true;quote=c;}else if(c==='{')depth++;else if(c==='}'){depth--;if(depth===0)return text.slice(start,i+1);}}return text.slice(start,start+3000);}
+var SLUGS={a:'aoharu',b:'miyata',c:'asahiya',d:'john',e:'hana',f:'kaito',g:'ibu'};
 function parseScriptWorks(){
 var text='';document.querySelectorAll('script').forEach(function(s){text+=s.textContent+'\n';});
 var markers=[],m,re=/(?:([a-g])\s*:\s*\{\s*name\s*:|creators\.([a-g])\s*=)/g;
@@ -79,48 +91,62 @@ while((m=re.exec(text)))markers.push({idx:m.index,k:m[1]||m[2]});
 var out=[],re2=/\{\s*title\s*:/g;
 while((m=re2.exec(text))){
 var obj=extractAt(text,m.index);
-var w=norm({title:field(obj,'title'),image:field(obj,'image'),desc:field(obj,'desc')||field(obj,'description'),video:field(obj,'video')||field(obj,'sampleVideo')||field(obj,'videoUrl'),link:field(obj,'affiliate')||field(obj,'link')||field(obj,'url')});
+var w=norm({title:field(obj,'title'),image:field(obj,'image')||field(obj,'img'),desc:field(obj,'desc')||field(obj,'description'),video:field(obj,'video')||field(obj,'sampleVideo')||field(obj,'videoUrl'),link:field(obj,'affiliate')||field(obj,'link')||field(obj,'url')});
 if(!w.title)continue;
 var cur=null;for(var i=0;i<markers.length;i++){if(markers[i].idx<m.index)cur=markers[i].k;else break;}
+var hay=(w.image+' '+w.video+' '+w.link).toLowerCase();
+KEYS.forEach(function(k){if(hay.indexOf(SLUGS[k])>=0)cur=k;});
 w._k=cur;out.push(w);
 }
 return out;
 }
 var DATA=null,TOP=null,rendered=false;
-function collect(){
-if(DATA)return DATA;
+function hashCode(s){var h=7;for(var i=0;i<s.length;i++)h=((h*31)+s.charCodeAt(i))>>>0;return h;}
+function collect(fresh){
+if(DATA&&!fresh)return DATA;
 var root=null;try{root=window.creators||null;}catch(e){}
 if(!root){try{root=(0,eval)('typeof creators!=="undefined"?creators:null');}catch(e){}}
-DATA={};
+var data={};
 KEYS.forEach(function(k){
 var c=(root&&root[k])||{};
 var works=[];
 Object.keys(c).forEach(function(key){if(Array.isArray(c[key]))c[key].forEach(function(w){if(w&&typeof w==='object'&&(w.title||w.name))mergeWork(works,norm(w));});});
-DATA[k]={name:k==='e'?NAMES.e:(c.name||NAMES[k]),photo:c.photo||c.avatar||c.profileImage||c.image||c.icon||'',bio:c.bio||c.description||c.profile||'',works:works};
+data[k]={name:k==='e'?NAMES.e:(c.name||NAMES[k]),photo:c.photo||c.avatar||c.profileImage||c.image||c.icon||'',bio:c.bio||c.description||c.profile||'',works:works};
 });
-/* 既存DOM（詳細・カード）から不足分だけ取り込む */
 document.querySelectorAll('article,.work-card,.card').forEach(function(el){
 var a=el.querySelector('a[href*="#work-"]');var k=pageId;
 if(a){var mm=(a.getAttribute('href')||'').match(/#work-([a-g])-/);if(mm)k=mm[1];}
-if(!k||!DATA[k])return;
+if(!k||!data[k])return;
 var h=el.querySelector('h1,h2,h3');var img=el.querySelector('img');var p=el.querySelector('p');
 var vid=el.querySelector('video');var pr=null;
 el.querySelectorAll('a[href^="http"]').forEach(function(x){if(!pr&&/PR|本編/.test(x.textContent||''))pr=x;});
-if(h)mergeWork(DATA[k].works,norm({title:h.textContent.trim(),image:img?(img.getAttribute('src')||''):'' ,desc:p?p.textContent.trim():'',video:vid?(vid.getAttribute('src')||(vid.querySelector('source')?vid.querySelector('source').getAttribute('src'):'')||''):'' ,link:pr?pr.href:''}));
+if(h)mergeWork(data[k].works,norm({title:h.textContent.trim(),image:img?(img.getAttribute('src')||''):'' ,desc:p?p.textContent.trim():'',video:vid?(vid.getAttribute('src')||(vid.querySelector('source')?vid.querySelector('source').getAttribute('src'):'')||''):'' ,link:pr?pr.href:''}));
 });
-/* スクリプト内データで全作品の動画・PRリンクを補完（宮田富本含む） */
 var parsed=parseScriptWorks();
-KEYS.forEach(function(k){DATA[k].works.forEach(function(w){parsed.forEach(function(p){if(sameTitle(w.title,p.title)){if(!w.image)w.image=p.image;if((p.desc||'').length>(w.desc||'').length)w.desc=p.desc;if(!w.video)w.video=p.video;if(!w.link)w.link=p.link;}});});});
-parsed.forEach(function(p){if(p._k&&DATA[p._k]&&DATA[p._k].works.length<COUNTS[p._k]){
-var exists=KEYS.some(function(k){return DATA[k].works.some(function(w){return sameTitle(w.title,p.title);});});
-if(!exists)mergeWork(DATA[p._k].works,p);
+KEYS.forEach(function(k){data[k].works.forEach(function(w){parsed.forEach(function(p){if(sameTitle(w.title,p.title)){if(!w.image)w.image=p.image;if((p.desc||'').length>(w.desc||'').length)w.desc=p.desc;if(!w.video)w.video=p.video;if(!w.link)w.link=p.link;}});});});
+parsed.forEach(function(p){if(p._k&&data[p._k]&&data[p._k].works.length<COUNTS[p._k]){
+var exists=KEYS.some(function(k){return data[k].works.some(function(w){return sameTitle(w.title,p.title);});});
+if(!exists)mergeWork(data[p._k].works,p);
 }});
-KEYS.forEach(function(k){DATA[k].works=DATA[k].works.slice(0,COUNTS[k]);if(!DATA[k].photo&&DATA[k].works[0])DATA[k].photo=DATA[k].works[0].image;});
-var rest=[];KEYS.forEach(function(k){if(k!=='c')DATA[k].works.forEach(function(w,i){rest.push({k:k,i:i,w:w});});});
-for(var i=rest.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=rest[i];rest[i]=rest[j];rest[j]=tmp;}
-TOP=rest.concat(DATA.c.works.map(function(w,i){return{k:'c',i:i,w:w};}));
+KEYS.forEach(function(k){data[k].works=data[k].works.slice(0,COUNTS[k]);if(!data[k].photo&&data[k].works[0])data[k].photo=data[k].works[0].image;});
+DATA=data;
+if(!TOP){
+var rest=[];KEYS.forEach(function(k){if(k!=='c')data[k].works.forEach(function(w,i){rest.push({k:k,i:i,w:w});});});
+/* 最初は固定の並び（開くたびに変わらない）。朝日屋あさひは一番下固定 */
+rest.sort(function(x,y){return hashCode(x.k+x.i+x.w.title)-hashCode(y.k+y.i+y.w.title);});
+TOP=rest.concat(data.c.works.map(function(w,i){return{k:'c',i:i,w:w};}));
+}else{
+/* データ更新時は同じ並びのまま中身だけ差し替える */
+TOP.forEach(function(item){if(data[item.k].works[item.i])item.w=data[item.k].works[item.i];});
+var present={};TOP.forEach(function(item){present[item.k+'-'+item.i]=1;});
+var extra=[];KEYS.forEach(function(k){if(k!=='c')data[k].works.forEach(function(w,i){if(!present[k+'-'+i])extra.push({k:k,i:i,w:w});});});
+extra.sort(function(x,y){return hashCode(x.k+x.i+x.w.title)-hashCode(y.k+y.i+y.w.title);});
+var last=TOP.filter(function(item){return item.k==='c';});
+TOP=TOP.filter(function(item){return item.k!=='c';}).concat(extra).concat(last.length?last:data.c.works.map(function(w,i){return{k:'c',i:i,w:w};}));
+}
 return DATA;
 }
+function complete(data){return KEYS.every(function(k){return data[k].works.length>=COUNTS[k]&&(!isCreators||data[k].photo);});}
 function cardHTML(item){
 var w=item.w;
 return '<article class="fx-card"><a href="/creator-'+item.k+'#work-'+item.k+'-'+item.i+'">'
@@ -142,11 +168,11 @@ return '<div class="fx-wrap"><div class="fx-detail">'
 +'</div></div>';
 }
 function render(){
-collect();
+if(!DATA)collect();
 var main=document.querySelector('main')||document.body;
 var html='';
 if(isTop){
-html='<div class="fx-wrap"><h1 class="fx-h">作品一覧</h1><p class="fx-sub">全'+TOP.length+'件</p><div class="fx-grid">'+TOP.map(cardHTML).join('')+'</div><a class="fx-creators-link" href="/creators">クリエイター一覧</a></div>';
+html='<div class="fx-wrap"><h1 class="fx-h">作品一覧</h1><p class="fx-sub">全'+TOP.length+'件（下に引っ張ると並びが変わります）</p><div class="fx-grid">'+TOP.map(cardHTML).join('')+'</div><a class="fx-creators-link" href="/creators">クリエイター一覧</a></div>';
 }else if(isCreators){
 html='<div class="fx-wrap"><h1 class="fx-h">クリエイター一覧（7人）</h1><div class="fx-grid">'+KEYS.map(function(k){var c=DATA[k];return '<article class="fx-card fx-creator-card"><a href="/creator-'+k+'"><img class="fx-avatar" src="'+esc(c.photo)+'" alt="" width="112" height="112" loading="lazy" decoding="async"><h3 class="fx-creator-name">'+esc(c.name)+'</h3><p class="fx-count">'+c.works.length+'本</p></a></article>';}).join('')+'</div></div>';
 }else if(pageId){
@@ -163,9 +189,32 @@ var hide=document.getElementById('fx-hide');if(hide)hide.remove();
 document.documentElement.classList.add('fx-ready');
 rendered=true;
 }
-function renderOnce(){if(rendered)return;try{render();}catch(e){document.documentElement.classList.add('fx-ready');}}
+function finalRender(){if(rendered)return;stopAllTimers();try{render();}catch(e){document.documentElement.classList.add('fx-ready');}}
+function tryRender(start){
+if(rendered)return;
+var data;try{data=collect(true);}catch(e){data=null;}
+if((data&&complete(data))||Date.now()-start>1800){finalRender();return;}
+realTimeout(function(){tryRender(start);},100);
+}
+/* トップで下に引っ張ったら並び替え（朝日屋あさひは一番下固定） */
+var touchY=null,pulled=false;
+document.addEventListener('touchstart',function(e){touchY=e.touches[0].clientY;pulled=false;},{passive:true});
+document.addEventListener('touchmove',function(e){
+if(!isTop||!rendered||touchY===null)return;
+var dy=e.touches[0].clientY-touchY;
+if(window.scrollY<=0&&dy>10){e.preventDefault();if(dy>70)pulled=true;}
+},{passive:false});
+document.addEventListener('touchend',function(){
+if(isTop&&rendered&&pulled&&TOP){
+var rest=TOP.filter(function(item){return item.k!=='c';});
+var last=TOP.filter(function(item){return item.k==='c';});
+for(var i=rest.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=rest[i];rest[i]=rest[j];rest[j]=tmp;}
+TOP=rest.concat(last);render();window.scrollTo(0,0);
+}
+touchY=null;pulled=false;
+},{passive:true});
 if(document.readyState==='loading'){
-document.addEventListener('DOMContentLoaded',function(){requestAnimationFrame(renderOnce);});
-}else{requestAnimationFrame(renderOnce);}
-realTimeout(function(){renderOnce();document.documentElement.classList.add('fx-ready');},3000);
+document.addEventListener('DOMContentLoaded',function(){requestAnimationFrame(function(){tryRender(Date.now());});});
+}else{requestAnimationFrame(function(){tryRender(Date.now());});}
+realTimeout(function(){finalRender();document.documentElement.classList.add('fx-ready');},3500);
 })();
