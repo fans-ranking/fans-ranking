@@ -419,3 +419,5 @@ setTimeout(freeze,3300);
 /* fx-route: hash navigation re-renders once via reload */
 ;(function(){var t0=performance.now();window.addEventListener('hashchange',function(){if(performance.now()-t0>3600)location.reload();});})();
 ;(function(){var t0=performance.now();window.addEventListener('hashchange',function(){if(performance.now()-t0>3460)location.reload();});})();;
+/* fx-card: creator work cards open single view */
+;(function(){document.addEventListener('click',function(e){var m=location.pathname.match(/creator-([a-g])/);if(!m)return;var a=e.target.closest&&e.target.closest('.fix-works article');if(!a||e.target.closest('a'))return;var list=[].slice.call(document.querySelectorAll('.fix-works article'));var i=list.indexOf(a);if(i>=0)location.hash='work-'+m[1]+'-'+i;});})();
