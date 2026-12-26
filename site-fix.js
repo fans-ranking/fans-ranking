@@ -1,5 +1,5 @@
 (function(){'use strict';
-if(window.__fx20261227c)return;window.__fx20261227c=1;
+if(window.__fx20261227d)return;window.__fx20261227d=1;
 var path=location.pathname;
 var cm=path.match(/creator-([a-g])(?:\.html)?\/?$/);
 var pageId=cm?cm[1]:null;
@@ -9,10 +9,9 @@ if(!pageId&&!isCreators&&!isTop)return;
 var COUNTS={a:12,b:3,c:1,d:1,e:1,f:15,g:8};
 var NAMES={a:'アオハルch',b:'宮田富本',c:'朝日屋あさひ☀️☀️',d:'ジョン・ウィッグ',e:'花@個別指導はな先生',f:'Kaito',g:'いぶ'};
 var KEYS=['a','b','c','d','e','f','g'];
-/* 既存スクリプトのタイマーは記録だけして、描画直前に全て止める（描画後の書き換え＝チラつき防止） */
 var realTimeout=window.setTimeout.bind(window),realInterval=window.setInterval.bind(window);
 var realClearTimeout=window.clearTimeout.bind(window),realClearInterval=window.clearInterval.bind(window);
-var timerIds=[];
+var timerIds=[],trackedListeners=[];
 window.setInterval=function(){var id=realInterval.apply(window,arguments);timerIds.push(id);return id;};
 window.setTimeout=function(){var id=realTimeout.apply(window,arguments);timerIds.push(id);return id;};
 var observers=[],RealMO=window.MutationObserver;
@@ -22,14 +21,15 @@ timerIds.forEach(function(id){realClearInterval(id);realClearTimeout(id);});time
 window.setInterval=function(){return 0;};window.setTimeout=function(){return 0;};
 window.clearInterval=function(){};window.clearTimeout=function(){};
 observers.forEach(function(o){try{o.disconnect();}catch(e){}});observers=[];
+trackedListeners.forEach(function(l){try{l.target.removeEventListener(l.type,l.fn,l.opt);}catch(e){}});trackedListeners=[];
 }
 function stop(e){e.stopImmediatePropagation();}
 window.addEventListener('scroll',stop,true);
 window.addEventListener('resize',stop,true);
 window.addEventListener('hashchange',function(e){e.stopImmediatePropagation();if(rendered)render();},true);
 window.addEventListener('popstate',function(e){e.stopImmediatePropagation();if(rendered)render();},true);
-var origAdd=window.addEventListener.bind(window);
-window.addEventListener=function(type,fn,opt){if(type==='load'||type==='hashchange'||type==='popstate')return;return origAdd(type,fn,opt);};
+function trackAdd(target){var orig=target.addEventListener.bind(target);target.addEventListener=function(type,fn,opt){if(type==='load'||type==='hashchange'||type==='popstate')trackedListeners.push({target:target,type:type,fn:fn,opt:opt});return orig(type,fn,opt);};}
+trackAdd(window);trackAdd(document);
 function ageOk(){try{return !!(sessionStorage.getItem('ageVerified')||sessionStorage.getItem('ageConfirmed')||localStorage.getItem('ageVerified')||localStorage.getItem('ageConfirmed'));}catch(e){return false;}}
 if(ageOk())document.documentElement.classList.add('fx-age-ok');
 var AGE='#ageGate,.age-gate,#ageModal,.age-modal,#ageCheck,.age-check,.age-overlay';
@@ -84,6 +84,7 @@ return '';
 }
 function extractAt(text,start){var depth=0,inStr=false,quote='',escCh=false;for(var i=start;i<text.length;i++){var c=text[i];if(inStr){if(escCh)escCh=false;else if(c==='\\')escCh=true;else if(c===quote)inStr=false;continue;}if(c==='"'||c==="'"){inStr=true;quote=c;}else if(c==='{')depth++;else if(c==='}'){depth--;if(depth===0)return text.slice(start,i+1);}}return text.slice(start,start+3000);}
 var SLUGS={a:'aoharu',b:'miyata',c:'asahiya',d:'john',e:'hana',f:'kaito',g:'ibu'};
+function slugKey(hay){var found=null;KEYS.forEach(function(k){if(hay.toLowerCase().indexOf(SLUGS[k])>=0)found=k;});return found;}
 function parseScriptWorks(){
 var text='';document.querySelectorAll('script').forEach(function(s){text+=s.textContent+'\n';});
 var markers=[],m,re=/(?:([a-g])\s*:\s*\{\s*name\s*:|creators\.([a-g])\s*=)/g;
@@ -94,9 +95,30 @@ var obj=extractAt(text,m.index);
 var w=norm({title:field(obj,'title'),image:field(obj,'image')||field(obj,'img'),desc:field(obj,'desc')||field(obj,'description'),video:field(obj,'video')||field(obj,'sampleVideo')||field(obj,'videoUrl'),link:field(obj,'affiliate')||field(obj,'link')||field(obj,'url')});
 if(!w.title)continue;
 var cur=null;for(var i=0;i<markers.length;i++){if(markers[i].idx<m.index)cur=markers[i].k;else break;}
-var hay=(w.image+' '+w.video+' '+w.link).toLowerCase();
-KEYS.forEach(function(k){if(hay.indexOf(SLUGS[k])>=0)cur=k;});
-w._k=cur;out.push(w);
+w._k=slugKey(w.image+' '+w.video+' '+w.link)||cur;out.push(w);
+}
+var re3=/\{\s*(?:c:'([a-g])'\s*,\s*i:\d+\s*,\s*n:'[^']*'\s*,\s*)?t:/g;
+while((m=re3.exec(text))){
+var obj2=extractAt(text,m.index);
+var w2=norm({title:field(obj2,'t'),desc:field(obj2,'d'),image:field(obj2,'img')||field(obj2,'image'),video:field(obj2,'v')||field(obj2,'video'),link:field(obj2,'u')||field(obj2,'link')});
+if(!w2.title)continue;
+var cur2=m[1]||slugKey(w2.image+' '+w2.video+' '+w2.link);
+if(!cur2){
+var ctx=text.slice(Math.max(0,m.index-200),m.index+4000);
+var sm=ctx.match(/(aoharu|kaito|ibu|miyata|asahiya|hana|john)-(?:work|sample)/);
+if(sm)cur2=slugKey(sm[1]);
+}
+var nm=obj2.match(/[,{]n\s*:\s*(\d+)/);
+if(cur2&&nm&&!w2.image)w2.image=SLUGS[cur2]+'-work'+nm[1]+'.jpg';
+if(cur2&&nm&&!w2.video)w2.video=SLUGS[cur2]+(cur2==='a'?'-sample':'-work')+nm[1]+'.mp4';
+w2._k=cur2;out.push(w2);
+}
+var kaitoIdx=0,re4=/\[\s*'((?:\\.|[^'\\])*)'\s*,\s*'((?:\\.|[^'\\])*)'\s*,\s*'(https:[^']+)'\s*\]/g;
+while((m=re4.exec(text))){
+var ctx2=text.slice(m.index,m.index+4000);
+if(ctx2.indexOf('kaito-work')<0)continue;
+var n4=9+kaitoIdx++;
+out.push({title:m[1],desc:m[2],link:m[3],image:'kaito-work'+n4+'.jpg',video:'kaito-work'+n4+'.mp4',_k:'f'});
 }
 return out;
 }
@@ -132,11 +154,9 @@ KEYS.forEach(function(k){data[k].works=data[k].works.slice(0,COUNTS[k]);if(!data
 DATA=data;
 if(!TOP){
 var rest=[];KEYS.forEach(function(k){if(k!=='c')data[k].works.forEach(function(w,i){rest.push({k:k,i:i,w:w});});});
-/* 最初は固定の並び（開くたびに変わらない）。朝日屋あさひは一番下固定 */
 rest.sort(function(x,y){return hashCode(x.k+x.i+x.w.title)-hashCode(y.k+y.i+y.w.title);});
 TOP=rest.concat(data.c.works.map(function(w,i){return{k:'c',i:i,w:w};}));
 }else{
-/* データ更新時は同じ並びのまま中身だけ差し替える */
 TOP.forEach(function(item){if(data[item.k].works[item.i])item.w=data[item.k].works[item.i];});
 var present={};TOP.forEach(function(item){present[item.k+'-'+item.i]=1;});
 var extra=[];KEYS.forEach(function(k){if(k!=='c')data[k].works.forEach(function(w,i){if(!present[k+'-'+i])extra.push({k:k,i:i,w:w});});});
@@ -193,10 +213,9 @@ function finalRender(){if(rendered)return;stopAllTimers();try{render();}catch(e)
 function tryRender(start){
 if(rendered)return;
 var data;try{data=collect(true);}catch(e){data=null;}
-if((data&&complete(data))||Date.now()-start>1800){finalRender();return;}
+if((data&&complete(data))||Date.now()-start>2500){finalRender();return;}
 realTimeout(function(){tryRender(start);},100);
 }
-/* トップで下に引っ張ったら並び替え（朝日屋あさひは一番下固定） */
 var touchY=null,pulled=false;
 document.addEventListener('touchstart',function(e){touchY=e.touches[0].clientY;pulled=false;},{passive:true});
 document.addEventListener('touchmove',function(e){
@@ -216,5 +235,5 @@ touchY=null;pulled=false;
 if(document.readyState==='loading'){
 document.addEventListener('DOMContentLoaded',function(){requestAnimationFrame(function(){tryRender(Date.now());});});
 }else{requestAnimationFrame(function(){tryRender(Date.now());});}
-realTimeout(function(){finalRender();document.documentElement.classList.add('fx-ready');},3500);
+realTimeout(function(){finalRender();document.documentElement.classList.add('fx-ready');},4500);
 })();
