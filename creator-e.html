@@ -360,3 +360,4 @@ window.addEventListener('hashchange',function(){var m=location.hash.match(/work-
 setInterval(function(){works();cards();counts();},500);
 })();
 </script>
+<script>(function(){function d(){var g=document.querySelector('.works-grid');if(!g)return;var seen={},asahi=null;[].slice.call(g.querySelectorAll('.work-card')).forEach(function(c){if(c.textContent.indexOf('朝日屋あさひ')>-1)asahi=c;var h=c.getAttribute('href')||'';if(h.indexOf('work-')>-1){if(seen[h]){c.remove();return;}seen[h]=1;}});if(asahi&&g.lastElementChild!==asahi)g.appendChild(asahi);}d();setInterval(d,200);})();</script>
