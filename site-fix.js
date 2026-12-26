@@ -416,3 +416,5 @@ setTimeout(freeze,2300);
 ;(function(){document.documentElement.classList.add('fx-loading');function r(){if(document.documentElement.classList.contains('fx-loading')){requestAnimationFrame(r);return;}var s=document.querySelector('style');if(s&&/visibility:hidden/.test(s.textContent))s.remove();}requestAnimationFrame(r);})();
 /* fx-reveal2: unconditional reveal */
 ;(function(){var t0=performance.now();function r(){if(performance.now()-t0<2600){requestAnimationFrame(r);return;}document.querySelectorAll('style').forEach(function(s){if(/body\{visibility:hidden/.test(s.textContent))s.remove();});}requestAnimationFrame(r);})();
+/* fx-route: hash navigation re-renders once via reload */
+;(function(){var t0=performance.now();window.addEventListener('hashchange',function(){if(performance.now()-t0>3000)location.reload();});})();
