@@ -1,5 +1,5 @@
 (function(){'use strict';
-if(window.__fx20261227r)return;window.__fx20261227r=1;
+if(window.__fx20261227s)return;window.__fx20261227s=1;
 var path=location.pathname;
 var cm=path.match(/creator-([a-g])(?:\.html)?\/?$/);
 var pageId=cm?cm[1]:null;
