@@ -1,12 +1,12 @@
 (function(){'use strict';
-if(window.__fx20261228a)return;window.__fx20261228a=1;
+if(window.__fx20261230a)return;window.__fx20261230a=1;
 var path=location.pathname;var initHash=location.hash;
 var cm=path.match(/creator-([a-h])(?:\.html)?\/?$/);
 var pageId=cm?cm[1]:null;
 var isCreators=/\/creators(?:\.html)?\/?$/.test(path);
 var isTop=path==='/'||/\/index(?:\.html)?\/?$/.test(path);
 if(!pageId&&!isCreators&&!isTop)return;
-var COUNTS={a:12,b:3,c:1,d:1,e:1,f:15,g:8,h:3};
+var COUNTS={a:12,b:3,c:1,d:1,e:2,f:15,g:8,h:3};
 var NAMES={a:'アオハルch',b:'宮田富本',c:'朝日屋あさひ☀️🌱',d:'ジョン・ウィッグ',e:'花@個別指導はな先生',f:'Kaito',g:'いぶ',h:'水瀬ふうか'};
 var KEYS=['a','b','c','d','e','f','g','h'];
 var PHOTOS={a:'IMG_0736.webp',b:'IMG_0754.webp',c:'asahiya-profile.jpg',d:'johnwig-profile.jpg',e:'hana-profile.jpg',f:'kaito-work1.jpg',g:'ibu-work1.jpg',h:'fuuka-work1.jpg'};
@@ -186,7 +186,7 @@ TOP=TOP.filter(function(item){return item.k!=='c';}).concat(extra).concat(last.l
 }
 return DATA;
 }
-function complete(data){if(isCreators)return true;if(pageId)return data[pageId].works.length>=COUNTS[pageId];return KEYS.reduce(function(n,k){return n+data[k].works.length;},0)>=44;}
+function complete(data){if(isCreators)return true;if(pageId)return data[pageId].works.length>=COUNTS[pageId];return KEYS.reduce(function(n,k){return n+data[k].works.length;},0)>=45;}
 function cardHTML(item){
 var w=item.w;
 return '<article class="fx-card"><a href="/creator-'+item.k+'#work-'+item.k+'-'+item.i+'">'

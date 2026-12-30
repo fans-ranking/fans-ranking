@@ -1,4 +1,4 @@
-// Serves Fuuka media files by decoding base64 chunks stored in media-import/.
+// Serves Fuuka/Hana media files by decoding base64 chunks stored in media-import/.
 // The GitHub connector used for site edits only writes UTF-8 text, so binary
 // media is stored encoded and reassembled here at the public file URL.
 const FILES = {
@@ -8,6 +8,8 @@ const FILES = {
   '/fuuka-sample2.mp4': { type: 'video/mp4', chunks: 3 },
   '/fuuka-work3.jpg': { type: 'image/jpeg', chunks: 1 },
   '/fuuka-sample3.mp4': { type: 'video/mp4', chunks: 6 },
+  '/hana-work2.jpg': { type: 'image/jpeg', chunks: 1 },
+  '/hana-sample2.mp4': { type: 'video/mp4', chunks: 12 },
 };
 
 async function loadBytes(request, env, pathname, count) {
