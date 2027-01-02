@@ -1,15 +1,15 @@
 (function(){'use strict';
-if(window.__fx20261230a)return;window.__fx20261230a=1;
+if(window.__fx20270103a)return;window.__fx20270103a=1;
 var path=location.pathname;var initHash=location.hash;
-var cm=path.match(/creator-([a-h])(?:\.html)?\/?$/);
+var cm=path.match(/creator-([a-i])(?:\.html)?\/?$/);
 var pageId=cm?cm[1]:null;
 var isCreators=/\/creators(?:\.html)?\/?$/.test(path);
 var isTop=path==='/'||/\/index(?:\.html)?\/?$/.test(path);
 if(!pageId&&!isCreators&&!isTop)return;
-var COUNTS={a:12,b:3,c:1,d:1,e:2,f:15,g:8,h:3};
-var NAMES={a:'アオハルch',b:'宮田富本',c:'朝日屋あさひ☀️🌱',d:'ジョン・ウィッグ',e:'花@個別指導はな先生',f:'Kaito',g:'いぶ',h:'水瀬ふうか'};
-var KEYS=['a','b','c','d','e','f','g','h'];
-var PHOTOS={a:'IMG_0736.webp',b:'IMG_0754.webp',c:'asahiya-profile.jpg',d:'johnwig-profile.jpg',e:'hana-profile.jpg',f:'kaito-work1.jpg',g:'ibu-work1.jpg',h:'fuuka-work1.jpg'};
+var COUNTS={a:12,b:3,c:1,d:1,e:2,f:15,g:8,h:3,i:4};
+var NAMES={a:'アオハルch',b:'宮田富本',c:'朝日屋あさひ☀️🌱',d:'ジョン・ウィッグ',e:'花@個別指導はな先生',f:'Kaito',g:'いぶ',h:'水瀬ふうか',i:"🔥寝取られスワップ貸し出しサークル🔥👿シークレットSecret👿"};
+var KEYS=['a','b','c','d','e','f','g','h','i'];
+var PHOTOS={a:'IMG_0736.webp',b:'IMG_0754.webp',c:'asahiya-profile.jpg',d:'johnwig-profile.jpg',e:'hana-profile.jpg',f:'kaito-work1.jpg',g:'ibu-work1.jpg',h:'fuuka-work1.jpg',i:'secret-work1.jpg'};
 var realTimeout=window.setTimeout.bind(window),realInterval=window.setInterval.bind(window);
 var realClearTimeout=window.clearTimeout.bind(window),realClearInterval=window.clearInterval.bind(window);
 var timerIds=[],trackedListeners=[];
@@ -86,11 +86,11 @@ if(m)return m[1].replace(/\\\\'/g,"'");
 return '';
 }
 function extractAt(text,start){var depth=0,inStr=false,quote='',escCh=false;for(var i=start;i<text.length;i++){var c=text[i];if(inStr){if(escCh)escCh=false;else if(c==='\\')escCh=true;else if(c===quote)inStr=false;continue;}if(c==='"'||c==="'"){inStr=true;quote=c;}else if(c==='{')depth++;else if(c==='}'){depth--;if(depth===0)return text.slice(start,i+1);}}return text.slice(start,start+3000);}
-var SLUGS={a:'aoharu',b:'miyata',c:'asahiya',d:'john',e:'hana',f:'kaito',g:'ibu',h:'fuuka'};
+var SLUGS={a:'aoharu',b:'miyata',c:'asahiya',d:'john',e:'hana',f:'kaito',g:'ibu',h:'fuuka',i:'secret'};
 function slugKey(hay){var found=null;KEYS.forEach(function(k){if(hay.toLowerCase().indexOf(SLUGS[k])>=0)found=k;});return found;}
 function parseScriptWorks(){
 var text='';document.querySelectorAll('script').forEach(function(s){if(s.src||s.textContent.indexOf('__fx2026')>=0)return;text+=s.textContent+'\n';});
-var markers=[],m,re=/(?:([a-h])\s*:\s*\{\s*name\s*:|creators\.([a-h])\s*=)/g;
+var markers=[],m,re=/(?:([a-i])\s*:\s*\{\s*name\s*:|creators\.([a-i])\s*=)/g;
 while((m=re.exec(text)))markers.push({idx:m.index,k:m[1]||m[2]});
 var out=[],re2=/\{[^{}]*?title\s*:/g;
 while((m=re2.exec(text))){
@@ -105,7 +105,7 @@ if(!w.title)continue;
 var cur=null;for(var i=0;i<markers.length;i++){if(markers[i].idx<m.index)cur=markers[i].k;else break;}
 w._k=slugKey(w.image+' '+w.video+' '+w.link)||cur;out.push(w);
 }
-var re3=/\{\s*(?:c:'([a-h])'\s*,\s*i:\d+\s*,\s*n:'[^']*'\s*,\s*)?t:/g;
+var re3=/\{\s*(?:c:'([a-i])'\s*,\s*i:\d+\s*,\s*n:'[^']*'\s*,\s*)?t:/g;
 while((m=re3.exec(text))){
 var obj2=extractAt(text,m.index);
 var w2=norm({title:field(obj2,'t'),desc:field(obj2,'d'),image:field(obj2,'img')||field(obj2,'image'),video:field(obj2,'v')||field(obj2,'video'),link:field(obj2,'u')||field(obj2,'link')});
@@ -113,7 +113,7 @@ if(!w2.title)continue;
 var cur2=m[1]||slugKey(w2.image+' '+w2.video+' '+w2.link);
 if(!cur2){
 var ctx=text.slice(Math.max(0,m.index-200),m.index+4000);
-var sm=ctx.match(/(aoharu|kaito|ibu|miyata|asahiya|hana|john|fuuka)-(?:work|sample)/);
+var sm=ctx.match(/(aoharu|kaito|ibu|miyata|asahiya|hana|john|fuuka|secret)-(?:work|sample)/);
 if(sm)cur2=slugKey(sm[1]);
 }
 var nm=obj2.match(/[,{]n\s*:\s*(\d+)/);
@@ -156,7 +156,7 @@ document.querySelectorAll('article,.work-card,.card').forEach(function(el){
 var a=el.querySelector('a[href*="#work-"]');var vid=el.querySelector('video');
 if(!a&&!vid)return;
 var k=pageId;
-if(a){var mm=(a.getAttribute('href')||'').match(/#work-([a-h])-/);if(mm)k=mm[1];}
+if(a){var mm=(a.getAttribute('href')||'').match(/#work-([a-i])-/);if(mm)k=mm[1];}
 if(!k||!data[k])return;
 var h=el.querySelector('h1,h2,h3');var img=el.querySelector('img');var p=el.querySelector('p');
 if(h&&/^\d+作品$/.test(h.textContent.trim()))return;
@@ -186,7 +186,7 @@ TOP=TOP.filter(function(item){return item.k!=='c';}).concat(extra).concat(last.l
 }
 return DATA;
 }
-function complete(data){if(isCreators)return true;if(pageId)return data[pageId].works.length>=COUNTS[pageId];return KEYS.reduce(function(n,k){return n+data[k].works.length;},0)>=45;}
+function complete(data){if(isCreators)return true;if(pageId)return data[pageId].works.length>=COUNTS[pageId];return KEYS.reduce(function(n,k){return n+data[k].works.length;},0)>=49;}
 function cardHTML(item){
 var w=item.w;
 return '<article class="fx-card"><a href="/creator-'+item.k+'#work-'+item.k+'-'+item.i+'">'
@@ -226,7 +226,7 @@ var html='';
 if(isTop){
 html='<div class="fx-wrap"><h1 class="fx-h">作品一覧</h1><p class="fx-sub">全'+TOP.length+'件（下に引っ張ると並びが変わります）</p><div class="fx-grid">'+TOP.map(cardHTML).join('')+'</div><a class="fx-creators-link" href="/creators">クリエイター一覧</a></div>';
 }else if(isCreators){
-html='<div class="fx-wrap"><h1 class="fx-h">クリエイター一覧（8人）</h1><div class="fx-grid">'+KEYS.map(function(k){var c=DATA[k];return '<article class="fx-card fx-creator-card"><a href="/creator-'+k+'"><img class="fx-avatar" src="'+esc(c.photo)+'" alt="" width="112" height="112" loading="lazy" decoding="async"><h3 class="fx-creator-name">'+esc(c.name)+'</h3><p class="fx-count">'+COUNTS[k]+'本</p></a></article>';}).join('')+'</div></div>';
+html='<div class="fx-wrap"><h1 class="fx-h">クリエイター一覧（9人）</h1><div class="fx-grid">'+KEYS.map(function(k){var c=DATA[k];return '<article class="fx-card fx-creator-card"><a href="/creator-'+k+'"><img class="fx-avatar" src="'+esc(c.photo)+'" alt="" width="112" height="112" loading="lazy" decoding="async"><h3 class="fx-creator-name">'+esc(c.name)+'</h3><p class="fx-count">'+COUNTS[k]+'本</p></a></article>';}).join('')+'</div></div>';
 }else if(pageId){
 var m=(location.hash||initHash).match(new RegExp('^#work-'+pageId+'-(\\d+)$'));
 var idx=m?parseInt(m[1],10):-1;
